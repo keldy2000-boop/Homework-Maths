@@ -463,7 +463,7 @@ mark.fx{background:var(--hl-bg);color:var(--rose);border-radius:4px;padding:0 .0
     <p class="intro">Which year are you in?</p>
     <div class="yearbtns">
       <button class="yearbtn" data-y="y4"><b>Year 4</b><span>20 maths questions and spellings</span></button>
-      <button class="yearbtn" data-y="y6"><b>Year 6</b><span>44 maths questions and spellings</span></button>
+      <button class="yearbtn" data-y="y6"><b>Year 6</b><span>28 maths questions and spellings</span></button>
     </div>
     <h2 class="sect">Test</h2>
     <div id="tests"></div>
@@ -734,7 +734,7 @@ function miniX10(s,k){
   </div>`;
 }
 
-/* ---------- the 20 questions (Autumn Test 10) ---------- */
+/* ---------- the 20 questions (Autumn Test 11) ---------- */
 function rowsOf(s,rows,per,kOf,lab){
   let h='<div class="arr">';
   for(let r=0;r<rows;r++){
@@ -787,241 +787,249 @@ function busN(s,o){
   return `<div class="bus ${s===o.k0?'fade':''}"><span></span><div class="top">${top}</div><span class="dv">${o.dv}</span><div class="in">${ins}</div></div>`;
 }
 const Q=[
-{q:`38 − 4 = ${BOX}`,ans:34,special:{42:"That's adding. This one is a take away."},
- hint:"Not quite. Take 4 ones away from 8 ones. The tens stay.",
- say:["Make 38 in a place value chart: 3 tens and 8 ones.",
-      "4 is 4 ones. Take 4 of the ones away.",
+{q:`78 − 6 = ${BOX}`,ans:72,special:{84:"That's adding. This one is a take away."},
+ hint:"Not quite. Take 6 ones away from 8 ones. The tens stay.",
+ say:["Make 78 in a place value chart: 7 tens and 8 ones.",
+      "6 is 6 ones. Take 6 of the ones away.",
       "The tens don't change. Your turn! How many ones are left? What's the whole number?"],
  draw(s){
-  return pvChart(s,0,{h:0,t:3,o:8},{col:'o',n:4,step:1},s>=2?{h:'',t:dg('3',s===2),o:dg(MQ,s===2,.2)}:null)
-   +pen(['38 = 3 tens and 8 ones','take away 4 ones','3 tens and ? ones'][s],s>=1?'rose':'','write',s===1?1:.3);
+  return pvChart(s,0,{h:0,t:7,o:8},{col:'o',n:6,step:1},s>=2?{h:'',t:dg('7',s===2),o:dg(MQ,s===2,.2)}:null)
+   +pen(['78 = 7 tens and 8 ones','take away 6 ones','7 tens and ? ones'][s],s>=1?'rose':'','write',s===1?1:.3);
  }},
 
-{q:`9 + 6 + 2 = ${BOX}`,ans:17,
- hint:"Not quite. 6 + 2 = 8. Now work out 9 + 8: add 10, then take 1 away.",
+{q:`2 + 7 + 2 = ${BOX}`,ans:11,
+ hint:"Not quite. 2 + 2 = 4. Now work out 7 + 4.",
  say:["Three numbers to add. We can add them in <b>any order</b>, so look for an easy pair.",
-      "6 + 2 = 8. Now we have 9 + 8!",
-      "Trick for adding 9: add 10, then take 1 away. 10 + 8 = 18.",
-      "Your turn! 9 is one less than 10, so 9 + 8 is one less than 18. What is it?"],
+      "The two 2s make 4. Now we have 7 + 4!",
+      "Trick: 7 + 3 makes 10. 4 is 3 and 1 more.",
+      "Your turn! 7 + 3 = 10, then 1 more. What is 7 + 4?"],
  draw(s){
-  if(s===0) return '<div class="row"><span class="nc">9</span><span class="op">+</span><span class="nc">6</span><span class="op">+</span><span class="nc">2</span></div>'+pen('any order!','rose','write',.4);
-  if(s===1) return '<div class="row"><span class="nc hl">6</span><span class="op">+</span><span class="nc hl">2</span><span class="op">=</span><span class="nc pop" style="--d:.5s">8</span></div>'+pen('9 + 8','rose','write',1);
-  return `<div class="frames"><div class="fbox">${tf(9,'',s===2,i=>0.2+i*0.1)}</div><div class="fbox">${tf(8,'d-rose',s===2,i=>1.2+i*0.1)}</div></div>`+pen(s===2?'10 + 8 = 18':'9 + 8 = 18 − 1 = ?','rose','write',.4);
+  if(s===0) return '<div class="row"><span class="nc">2</span><span class="op">+</span><span class="nc">7</span><span class="op">+</span><span class="nc">2</span></div>'+pen('any order!','rose','write',.4);
+  if(s===1) return '<div class="row"><span class="nc hl">2</span><span class="op">+</span><span class="nc hl">2</span><span class="op">=</span><span class="nc pop" style="--d:.5s">4</span></div>'+pen('7 + 4','rose','write',1);
+  return `<div class="frames"><div class="fbox">${tf(7,'',s===2,i=>0.2+i*0.1)}</div><div class="fbox">${tf(4,'d-rose',s===2,i=>1+i*0.1)}</div></div>`+pen(s===2?'7 + 3 = 10':'10 + 1 = ?','rose','write',.4);
  }},
 
-{q:`182 + 6 = ${BOX}`,ans:188,special:{782:"Careful! 6 is 6 ones, not 6 hundreds.",242:"Careful! 6 is 6 ones, not 6 tens."},
- hint:"Not quite. Add 6 ones to the 2 ones. The hundreds and tens stay the same.",
- say:["Make 182 in a place value chart: 1 hundred, 8 tens and 2 ones.",
-      "6 is <b>6 ones</b>. Add 6 more ones to the chart.",
+{q:`682 + 4 = ${BOX}`,ans:686,special:{1082:"Careful! 4 is 4 ones, not 4 hundreds.",722:"Careful! 4 is 4 ones, not 4 tens."},
+ hint:"Not quite. Add 4 ones to the 2 ones. The hundreds and tens stay the same.",
+ say:["Make 682 in a place value chart: 6 hundreds, 8 tens and 2 ones.",
+      "4 is <b>4 ones</b>. Add 4 more ones to the chart.",
       "Only the ones change. The hundreds and the tens stay the same.",
       "Your turn! How many ones are there now? What's the whole number?"],
  draw(s){
-  let h=pvChart(s,0,{h:1,t:8,o:8},null,s>=2?{h:dg('1',s===2),t:dg('8',s===2,.2),o:dg(MQ,s===2,.4)}:null,{col:'o',n:6,step:1});
-  return h+pen(['182 = 1 hundred, 8 tens, 2 ones','add 6 ones','the hundreds and tens stay the same','1 hundred, 8 tens, ? ones'][s],s>=1?'rose':'','write',s===1?1:.3);
+  let h=pvChart(s,0,{h:6,t:8,o:6},null,s>=2?{h:dg('6',s===2),t:dg('8',s===2,.2),o:dg(MQ,s===2,.4)}:null,{col:'o',n:4,step:1});
+  return h+pen(['682 = 6 hundreds, 8 tens, 2 ones','add 4 ones','the hundreds and tens stay the same','6 hundreds, 8 tens, ? ones'][s],s>=1?'rose':'','write',s===1?1:.3);
  }},
 
-{q:`${BOX} = 8 × 7`,ans:56,special:{15:"That's 8 + 7. The × sign means lots of: 8 lots of 7.",28:"That's only 4 × 7. 8 × 7 is double that."},
- hint:"Not quite. 4 × 7 = 28. 8 × 7 is double 28.",
- say:["The box is on the left, and that's fine: = means <b>is the same as</b>. 8 × 7 means <b>8 rows of 7</b>. Here's a trick: 8 is double 4.",
-      "First, 4 rows of 7: 7, 14, 21, 28. So 4 × 7 = 28.",
-      "8 rows is double 4 rows. So 8 × 7 is double 28.",
-      "Your turn! What is double 28? Tip: double 20, double 8, then add them."],
+{q:`${BOX} = 8 × 6`,ans:48,special:{14:"That's 8 + 6. The × sign means lots of: 8 lots of 6.",24:"That's only 4 × 6. 8 × 6 is double that."},
+ hint:"Not quite. 4 × 6 = 24. 8 × 6 is double 24.",
+ say:["The box is on the left, and that's fine: = means <b>is the same as</b>. 8 × 6 means <b>8 rows of 6</b>. Here's a trick: 8 is double 4.",
+      "First, 4 rows of 6: 6, 12, 18, 24. So 4 × 6 = 24.",
+      "8 rows is double 4 rows. So 8 × 6 is double 24.",
+      "Your turn! What is double 24?"],
  draw(s){
-  if(s===0) return pen(`${BOX} = 8 × 7`)+pen('8 is double 4','rose','write',.4);
-  return rowsOf(s,8,7,r=>r<4?1:2,r=>r<4?(r+1)*7:'')+pen(['','4 × 7 = 28','8 × 7 = double 28','double 28 = ?'][s],'rose','write',s===1?.8:.4);
+  if(s===0) return pen(`${BOX} = 8 × 6`)+pen('8 is double 4','rose','write',.4);
+  return rowsOf(s,8,6,r=>r<4?1:2,r=>r<4?(r+1)*6:'')+pen(['','4 × 6 = 24','8 × 6 = double 24','double 24 = ?'][s],'rose','write',s===1?.8:.4);
  }},
 
-{q:`418 + 70 = ${BOX}`,ans:488,special:{425:"Careful! 70 is 7 tens, not 7 ones.",1118:"Careful! 70 is 7 tens, not 7 hundreds."},
- hint:"Not quite. 70 is 7 tens. Add them to the 1 ten. The hundreds and ones stay the same.",
- say:["Make 418 in a place value chart: 4 hundreds, 1 ten and 8 ones.",
-      "70 is the same as <b>7 tens</b>. Add 7 more tens to the chart.",
+{q:`718 + 30 = ${BOX}`,ans:748,special:{721:"Careful! 30 is 3 tens, not 3 ones.",1018:"Careful! 30 is 3 tens, not 3 hundreds."},
+ hint:"Not quite. 30 is 3 tens. Add them to the 1 ten. The hundreds and ones stay the same.",
+ say:["Make 718 in a place value chart: 7 hundreds, 1 ten and 8 ones.",
+      "30 is the same as <b>3 tens</b>. Add 3 more tens to the chart.",
       "Only the tens change. The hundreds and the ones stay the same.",
       "Your turn! How many tens are there now? What's the whole number?"],
  draw(s){
-  let h=pvChart(s,0,{h:4,t:8,o:8},null,s>=2?{h:dg('4',s===2),t:dg(MQ,s===2,.2),o:dg('8',s===2,.4)}:null,{col:'t',n:7,step:1});
-  return h+pen(['418 = 4 hundreds, 1 ten, 8 ones','add 7 tens','the hundreds and ones stay the same','4 hundreds, ? tens, 8 ones'][s],s>=1?'rose':'','write',s===1?1:.3);
+  let h=pvChart(s,0,{h:7,t:4,o:8},null,s>=2?{h:dg('7',s===2),t:dg(MQ,s===2,.2),o:dg('8',s===2,.4)}:null,{col:'t',n:3,step:1});
+  return h+pen(['718 = 7 hundreds, 1 ten, 8 ones','add 3 tens','the hundreds and ones stay the same','7 hundreds, ? tens, 8 ones'][s],s>=1?'rose':'','write',s===1?1:.3);
  }},
 
-{q:`91 + 54 = ${BOX}`,ans:145,special:{45:"Nearly! 9 tens + 5 tens is 14 tens. The 1 hundred goes in the hundreds column."},
- hint:"Not quite. Check the tens: 9 + 5. Remember, 10 tens make 1 hundred!",
+{q:`93 + 39 = ${BOX}`,ans:132,special:{122:"So close! In the tens, did you add the 1 you carried?",1212:"Careful! When the ones make 12, write the 2 and carry the 1 ten."},
+ hint:"Not quite. Check the tens: 9 + 3 + the 1 you carried. Remember, 10 tens make 1 hundred!",
  say:["Column addition! Line the numbers up: tens under tens, ones under ones.",
-      "Always start with the ones: 1 + 4 = 5. That's less than 10, so no carrying.",
-      "Now the tens: 9 + 5. That's more than 10!",
-      "Your turn! 10 tens make 1 hundred, so the extra hundred goes in the hundreds column. What's the whole answer?"],
+      "Always start with the ones: 3 + 9 = 12.",
+      "12 is 1 ten and 2 ones. Write the 2 in the ones column and carry the 1 over to the tens.",
+      "Now the tens: 9 + 3, plus the 1 you carried.",
+      "Your turn! Add up the tens. If you get 10 or more, the extra hundred goes in the hundreds column. What's the whole answer?"],
  draw(s){
-  let h=colm(4,[R('','',hc('9',s>=2),hc('1',s===1)),R('+','',hc('5',s>=2),hc('4',s===1)),'-',R('',QB,QB,wd(s,1,'5',0.2))]);
-  const notes=['','1 + 4 = 5','9 + 5 = ? tens','10 tens = 1 hundred'];
-  if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',0.3);
+  const o=s===1||s===2,t=s>=3;
+  let h=colm(4,[CR('','',carry(s,2,'1',0.7,'2.5rem','8.1rem',t),''),R('','',hc('9',t),hc('3',o)),R('+','',hc('3',t),hc('9',o)),'-',R('',QB,QB,wd(s,2,'2',0.1))]);
+  const notes=['','3 + 9 = 12','write 2, carry 1','9 + 3 + 1 = ?','9 + 3 + 1 = ?'];
+  if(notes[s]) h+=pen(notes[s],'rose',s<4?'write':'',0.2);
   return h;
  }},
 
-{q:`${BOX} = 45 ÷ 3`,ans:15,special:{42:"That's 45 − 3. ÷ 3 means share into 3 equal groups.",135:"That's 45 × 3. ÷ 3 means share into 3 equal groups."},
- hint:"Not quite. 4 ÷ 3 = 1 remainder 1. Carry the 1 to make 15. Then 15 ÷ 3.",
- say:["The box is on the left, and that's fine! Work out 45 ÷ 3 with the bus stop method. The 3 waits outside and 45 goes inside.",
-      "How many 3s go into 4? One 3 fits, with 1 left over. Write the 1 on top of the 4.",
-      "Carry the 1 that's left over to the next digit. Now the 5 becomes 15.",
-      "Your turn! How many 3s go into 15? Write it on top. What's the whole answer?"],
+{q:`${BOX} = 18 ÷ 3`,ans:6,special:{15:"That's 18 − 3. ÷ 3 means share into 3 equal groups.",54:"That's 18 × 3. ÷ 3 means share into 3 equal groups."},
+ hint:"Not quite. Count the counters in just one group.",
+ say:["The box is on the left, and that's fine! 18 ÷ 3 means <b>share 18 into 3 equal groups</b>.",
+      "Here are 18 counters.",
+      "Deal them out one at a time into 3 groups, just like dealing cards.",
+      "Your turn! How many counters are in one group?"],
  draw(s){
-  let h=busStop(s,{dv:'3',a:'4',b:'5',k0:0,kw:1,kc:2,kfin:3,first:'1',carry:'1'});
-  const notes=['','one 3 in 4, 1 left over','1 and 5 make 15','15 ÷ 3 = ?'];
-  if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',0.6);
-  return h;
+  return (s===0?pen('18 shared into 3 equal groups','','write',0.2):'')+dealGroups(s,18,3,1,2,3,1)+(s>=3?pen('18 ÷ 3 = ?','rose','fade'):'');
  }},
 
-{q:`${fr(1,8)} + ${fr(5,8)} = ${BOX}`,ans:[6,8],frac:true,
+{q:`${fr(5,8)} + ${fr(3,8)} = ${BOX}`,ans:[8,8],frac:true,
  hint:"Not quite. Count all the shaded pieces. The bottom number stays 8.",
  say:["The bottom number is 8. It tells us the whole bar is cut into <b>8 equal pieces</b>. Each piece is one eighth.",
-      "One eighth: shade 1 piece blue.",
-      "Add five eighths: shade 5 more pieces pink.",
-      "The pieces are still eighths, so the bottom number stays 8. Don't add the bottom numbers! Your turn! How many eighths are shaded altogether?"],
+      "Five eighths: shade 5 pieces blue.",
+      "Add three eighths: shade 3 more pieces pink.",
+      "The pieces are still eighths, so the bottom number stays 8. Don't add the bottom numbers! Your turn! How many eighths are shaded altogether? (Look at the bar: is it full?)"],
  draw(s){
-  return fbarN(s,8,1,1,5,2,'add')+pen(['8 equal pieces',`${fr(1,8)} shaded`,`${fr(1,8)} + ${fr(5,8)}`,`${fr('?',8)} altogether`][s],s===3?'rose':'','write',0.2);
+  return fbarN(s,8,5,1,3,2,'add')+pen(['8 equal pieces',`${fr(5,8)} shaded`,`${fr(5,8)} + ${fr(3,8)}`,`${fr('?',8)} altogether`][s],s===3?'rose':'','write',0.2);
  }},
 
-{q:`87 − 39 = ${BOX}`,ans:48,special:{52:"Careful! In the ones, you can't do 9 − 7 instead of 7 − 9. Exchange a ten for 10 ones.",126:"That's adding. This one is a take away.",58:"So close! After the exchange, the tens are 7 − 3, not 8 − 3."},
- hint:"Not quite. After the exchange, the ones are 17 − 9 and the tens are 7 − 3.",
+{q:`82 − 38 = ${BOX}`,ans:44,special:{56:"Careful! In the ones, you can't do 8 − 2 instead of 2 − 8. Exchange a ten for 10 ones.",120:"That's adding. This one is a take away.",54:"So close! After the exchange, the tens are 7 − 3, not 8 − 3."},
+ hint:"Not quite. After the exchange, the ones are 12 − 8 and the tens are 7 − 3.",
  say:["Column subtraction! Line up the numbers: tens under tens, ones under ones. Always start with the ones.",
-      "Ones: 7 − 9. Uh oh! We can't take 9 away from 7. We need to <b>exchange</b>.",
-      "Exchange 1 ten for 10 ones. The 8 tens become 7 tens, and the 7 ones become 17 ones.",
-      "Your turn! Work out 17 − 9 for the ones, then 7 − 3 for the tens. What's the whole answer?"],
+      "Ones: 2 − 8. Uh oh! We can't take 8 away from 2. We need to <b>exchange</b>.",
+      "Exchange 1 ten for 10 ones. The 8 tens become 7 tens, and the 2 ones become 12 ones.",
+      "Your turn! Work out 12 − 8 for the ones, then 7 − 3 for the tens. What's the whole answer?"],
  draw(s){
   const ex=s>=2,a=s===2;
   const eight={t:'8',c:ex?('strike '+(a?'anim':'')):''};
   const seven=ex?{t:`<span class="${a?'write':''}" ${a?D(0.5):''}>7</span>`}:'';
-  const ones={t:(ex?`<span class="sup ${a?'hop':''}" style="--d:1.1s;--hx:-2.5rem;--hy:0rem">1</span>`:'')+'7',c:(s===1||s===2)?'on':''};
-  let h=colm(3,[CR('',seven,''),R('',eight,ones),R('−','3',hc('9',s===1)),'-',R('',QB,QB)]);
-  const notes=['','7 − 9? Not enough ones!','1 ten → 10 ones','17 − 9 = ?   7 − 3 = ?'];
+  const ones={t:(ex?`<span class="sup ${a?'hop':''}" style="--d:1.1s;--hx:-2.5rem;--hy:0rem">1</span>`:'')+'2',c:(s===1||s===2)?'on':''};
+  let h=colm(3,[CR('',seven,''),R('',eight,ones),R('−','3',hc('8',s===1)),'-',R('',QB,QB)]);
+  const notes=['','2 − 8? Not enough ones!','1 ten → 10 ones','12 − 8 = ?   7 − 3 = ?'];
   if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',a?1.5:0.2);
   return h;
  }},
 
-{q:`${fr(1,5)} of 35 = ${BOX}`,ans:7,special:{175:"That's 35 × 5. One fifth means share into 5 equal groups.",30:"That's 35 − 5. One fifth means share into 5 equal groups."},
+{q:`${fr(1,5)} of 45 = ${BOX}`,ans:9,special:{225:"That's 45 × 5. One fifth means share into 5 equal groups.",40:"That's 45 − 5. One fifth means share into 5 equal groups."},
  hint:"Not quite. Count the counters in just one group.",
- say:["To find <b>one fifth</b>, split into 5 equal groups and look at just one group. It's the same as 35 ÷ 5.",
-      "Here are 35 counters.",
+ say:["To find <b>one fifth</b>, split into 5 equal groups and look at just one group. It's the same as 45 ÷ 5.",
+      "Here are 45 counters.",
       "Deal them out one at a time into 5 groups, just like dealing cards.",
       "One group is one fifth. Your turn! How many counters are in one group?"],
  draw(s){
-  return (s===0?pen('35 shared into 5 equal groups','','write',0.2):'')+dealGroups(s,35,5,1,2,3,1)+(s>=3?pen(`${fr(1,5)} of 35 = ?`,'rose','fade'):'');
+  return (s===0?pen('45 shared into 5 equal groups','','write',0.2):'')+dealGroups(s,45,5,1,2,3,1)+(s>=3?pen(`${fr(1,5)} of 45 = ?`,'rose','fade'):'');
  }},
 
-{q:`8 × 7 × 7 = ${BOX}`,ans:392,special:{22:"That's 8 + 7 + 7. These are all ×, so multiply.",56:"That's only 8 × 7. Now multiply that by 7."},
- hint:"Not quite. 8 × 7 = 56. Then 50 × 7 = 350 and 6 × 7 = 42. Add them.",
+{q:`8 × 7 × 9 = ${BOX}`,ans:504,special:{24:"That's 8 + 7 + 9. These are all ×, so multiply.",56:"That's only 8 × 7. Now multiply that by 9.",560:"That's 56 × 10. × 9 is one 56 less."},
+ hint:"Not quite. 8 × 7 = 56. Then 56 × 9 is 56 × 10 = 560, take away 56.",
  say:["Three numbers to multiply. Start with a times table fact you know: 8 × 7 = 56.",
-      "Now it's 56 × 7. Split 56 into 50 and 6, and multiply each part by 7.",
-      "50 × 7: 5 × 7 = 35, so 5 tens × 7 = 35 tens. That's 350.",
-      "Your turn! Work out 6 × 7, then add it to 350."],
+      "Now it's 56 × 9. Here's a trick for × 9: do × 10, then take one lot away.",
+      "56 × 10 = 560.",
+      "Your turn! Take away one 56: what is 560 − 56?"],
  draw(s){
-  if(s===0) return '<div class="row"><span class="nc expr hl">8 × 7</span><span class="op">×</span><span class="nc">7</span></div>'+pen('8 × 7 = 56','rose','write',.5);
-  if(s===1) return '<div class="row"><span class="nc wide">56</span><span class="op">×</span><span class="nc">7</span></div>'+pen('56 = 50 + 6','rose','write',.4);
-  if(s===2) return pen('56 × 7 = (50 × 7) + (6 × 7)')+pen('50 × 7 = 350','rose','write',.3);
-  return pen('50 × 7 = 350')+pen('6 × 7 = ?   350 + ? = ?','rose','fade');
+  if(s===0) return '<div class="row"><span class="nc expr hl">8 × 7</span><span class="op">×</span><span class="nc">9</span></div>'+pen('8 × 7 = 56','rose','write',.5);
+  if(s===1) return '<div class="row"><span class="nc wide">56</span><span class="op">×</span><span class="nc">9</span></div>'+pen('× 9 = × 10, take one lot away','rose','write',.4);
+  if(s===2) return pen('56 × 9')+pen('56 × 10 = 560','rose','write',.3);
+  return pen('56 × 10 = 560')+pen('560 − 56 = ?','rose','fade');
  }},
 
-{q:`${fr(4,7)} − ${fr(1,7)} = ${BOX}`,ans:[3,7],frac:true,
- hint:"Not quite. Count the shaded pieces that are left. The bottom number stays 7.",
- say:["The bottom number is 7. It tells us the whole bar is cut into <b>7 equal pieces</b>. Each piece is one seventh.",
-      "Four sevenths means 4 of those pieces are shaded.",
-      "Take away one seventh: rub out 1 of the shaded pieces.",
-      "The pieces are still sevenths, so the bottom number stays 7. Your turn! How many sevenths are left?"],
+{q:`${fr(7,9)} − ${fr(2,9)} = ${BOX}`,ans:[5,9],frac:true,
+ hint:"Not quite. Count the shaded pieces that are left. The bottom number stays 9.",
+ say:["The bottom number is 9. It tells us the whole bar is cut into <b>9 equal pieces</b>. Each piece is one ninth.",
+      "Seven ninths means 7 of those pieces are shaded.",
+      "Take away two ninths: rub out 2 of the shaded pieces.",
+      "The pieces are still ninths, so the bottom number stays 9. Your turn! How many ninths are left?"],
  draw(s){
-  return fbarN(s,7,4,1,1,2,'take')+pen(['7 equal pieces',`${fr(4,7)} shaded`,`${fr(4,7)} − ${fr(1,7)}`,`${fr('?',7)} left`][s],s===3?'rose':'','write',0.2);
+  return fbarN(s,9,7,1,2,2,'take')+pen(['9 equal pieces',`${fr(7,9)} shaded`,`${fr(7,9)} − ${fr(2,9)}`,`${fr('?',9)} left`][s],s===3?'rose':'','write',0.2);
  }},
 
-{q:`2 × 9 = ${BOX}`,ans:18,special:{11:"That's 2 + 9. The × sign means lots of: 2 lots of 9.",29:"Careful! That's 29, not 2 × 9."},
- hint:"Not quite. 2 × 9 is double 9: 9 + 9.",
- say:["2 × 9 means <b>2 rows of 9</b>.",
-      "Row 1: 9 dots.",
-      "Row 2: 9 more dots. 2 × 9 is the same as double 9.",
-      "Your turn! What is 9 + 9? (Trick: 10 + 10 = 20, then take 2 away.)"],
+{q:`7 × 9 = ${BOX}`,ans:63,special:{16:"That's 7 + 9. The × sign means lots of: 7 lots of 9.",70:"So close! That's 7 × 10. 7 × 9 is one 7 less."},
+ hint:"Not quite. 7 × 10 = 70. Take away one 7.",
+ say:["7 × 9 means <b>7 lots of 9</b>. Here's a trick for × 9: do × 10, then take one lot away.",
+      "7 rows with 10 dots in each row. That's 7 × 10 = 70.",
+      "But we only want 9 in each row, so take away one column of 7 dots.",
+      "Your turn! What is 70 − 7?"],
  draw(s){
-  return rowsOf(s,2,9,r=>r+1,r=>r<1?9:'?')+(s===0?pen('2 rows of 9','','write',0.2):'')+(s===3?pen('double 9 = ?','rose','fade'):'');
- }},
-
-{q:`78 + ${BOX} = 98`,ans:20,special:{176:"That's 78 + 98. The box is a part, not the whole, so take away instead."},
- hint:"Not quite. Work out 98 − 78: 8 − 8 in the ones and 9 − 7 in the tens.",
- say:["78 add something makes 98. Let's draw it as a bar.",
-      "The whole bar is 98. It's made of two parts: 78 and the mystery number.",
-      "To find a missing part, take the part you know away from the whole: 98 − 78.",
-      "Column subtraction. Ones: 8 − 8 = 0.",
-      "Your turn! Tens: 9 − 7. What's the missing number? (Keep the 0 in the ones!)"],
- draw(s){
-  if(s<3){let h=bar(s,0,'98',[{t:'78',f:78},{t:MQ,f:20}],1);if(s===2)h+=pen('98 − 78','rose','write',.2);return h;}
-  return colm(3,[R('',hc('9',s===4),hc('8',s===3)),R('−',hc('7',s===4),hc('8',s===3)),'-',R('',QB,wd(s,3,'0',.2))])+pen(s===3?'8 − 8 = 0':'9 − 7 = ?','rose','write',.3);
- }},
-
-{q:`60 ÷ 4 = ${BOX}`,ans:15,special:{56:"That's 60 − 4. ÷ means how many 4s fit into 60."},
- hint:"Not quite. How many 4s are in 20? Count in 4s: 4, 8, 12…",
- say:["Bus stop method! The 4 waits outside the bus stop and 60 goes inside. Work from left to right.",
-      "How many 4s go into 6? One 4 fits, with 2 left over. Write the 1 on top of the 6.",
-      "Carry the 2 that's left over to the next digit. Now the 0 becomes 20.",
-      "Your turn! How many 4s go into 20? Write it on top. What's the whole answer?"],
- draw(s){
-  let h=busStop(s,{dv:'4',a:'6',b:'0',k0:0,kw:1,kc:2,kfin:3,first:'1',carry:'2'});
-  const notes=['','one 4 in 6, 2 left over','2 and 0 make 20','20 ÷ 4 = ?'];
-  if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',0.6);
-  return h;
- }},
-
-{q:`78 − ${BOX} = 34`,ans:44,special:{112:"That's 78 + 34. The box is a part, not the whole, so take away instead."},
- hint:"Not quite. Work out 78 − 34: 8 − 4 in the ones and 7 − 3 in the tens.",
- say:["Start with 78, take something away, and 34 is left. The whole bar is 78, made of the mystery number and 34.",
-      "To find a missing part, take the part you know away from the whole: 78 − 34.",
-      "Column subtraction. Ones: 8 − 4 = 4.",
-      "Your turn! Tens: 7 − 3. Check: your answer + 34 should make 78."],
- draw(s){
-  if(s<2) return bar(s,0,'78',[{t:MQ,f:44},{t:'34 left',f:34}],0)+(s===1?pen('78 − 34','rose','write',.2):'');
-  return colm(3,[R('',hc('7',s===3),hc('8',s===2)),R('−',hc('3',s===3),hc('4',s===2)),'-',R('',QB,wd(s,2,'4',.2))])+pen(s===2?'8 − 4 = 4':'7 − 3 = ?','rose','write',.3);
- }},
-
-{q:`${BOX} = 50 × 5`,ans:250,special:{55:"That's 50 + 5. The × sign means lots of: 5 lots of 50.",25:"So close! That's 5 × 5. 50 is 5 tens, so the answer is 25 tens.",2500:"That's too big. 50 is 5 tens, so the answer is 25 tens."},
- hint:"Not quite. 5 × 5 = 25, so 50 × 5 is 25 tens.",
- say:["The box is on the left, and that's fine! 50 is the same as <b>5 tens</b>. So 50 × 5 is 5 lots of 5 tens.",
-      "Here are 5 groups, each with 5 tens rods.",
-      "Count the tens: 5 × 5 = 25. So there are 25 tens altogether.",
-      "Your turn! How much are 25 tens worth? (Remember: 10 tens make 100.)"],
- draw(s){
-  if(s===0) return pen(`${BOX} = 50 × 5`)+pen('50 = 5 tens','rose','write',.4);
-  let h='<div class="groups" style="gap:.4rem">';
-  for(let g=0;g<5;g++){h+=`<div class="grp" style="width:4.6rem;height:4.6rem;padding:8px;gap:2px">`;for(let j=0;j<5;j++)h+=el('span','rod',life(s,1,null,g*0.2+j*0.03),'','height:2.6rem;width:.55rem');h+='</div>';}
+  if(s===0) return pen('7 × 9')+pen('× 9 trick: × 10, then take one lot away','rose','write',.4);
+  let h='<div class="arr">';
+  for(let r=0;r<7;r++){
+    h+='<div class="arrrow">';
+    for(let c=0;c<10;c++){const L=life(s,1,c===9?2:null,r*0.12+c*0.02,r*0.1,'pop','vanish');h+=L?`<span class="dot ${c===9?'d-rose':''} ${L.c}" ${sty(L)}></span>`:'<span class="dot d-ghost"></span>';}
+    h+='</div>';
+  }
   h+='</div>';
-  return h+pen(['','5 lots of 5 tens','5 × 5 = 25 tens','25 tens = ?'][s],s>=2?'rose':'','write',s===1?1.2:.3);
+  return h+pen(['','7 × 10 = 70','take away 7','70 − 7 = ?'][s],'rose','write',s===1?1.1:.5);
  }},
 
-{q:`99 × 3 = ${BOX}`,ans:297,special:{102:"That's 99 + 3. The × sign means lots of: 99 lots of 3.",277:"So close! In the tens, did you add the 2 you carried?"},
- hint:"Not quite. In the tens, work out 9 × 3 and add the 2 you carried.",
- say:["Short multiplication! Multiply each digit by 3. Always start with the ones.",
-      "Ones: 9 × 3 = 27.",
-      "27 is 2 tens and 7 ones. Write the 7 in the ones column and carry the 2 over to the tens.",
-      "Your turn! Tens: 9 × 3, then add the 2 you carried. The tens and hundreds go in their columns. What's the whole answer? (Check: 100 × 3 = 300, so it's just under that.)"],
+{q:`68 + ${BOX} = 79`,ans:11,special:{147:"That's 68 + 79. The box is a part, not the whole, so take away instead."},
+ hint:"Not quite. Work out 79 − 68: 9 − 8 in the ones and 7 − 6 in the tens.",
+ say:["68 add something makes 79. Let's draw it as a bar.",
+      "The whole bar is 79. It's made of two parts: 68 and the mystery number.",
+      "To find a missing part, take the part you know away from the whole: 79 − 68.",
+      "Column subtraction. Ones: 9 − 8 = 1.",
+      "Your turn! Tens: 7 − 6. What's the missing number?"],
+ draw(s){
+  if(s<3){let h=bar(s,0,'79',[{t:'68',f:68},{t:MQ,f:20}],1);if(s===2)h+=pen('79 − 68','rose','write',.2);return h;}
+  return colm(3,[R('',hc('7',s===4),hc('9',s===3)),R('−',hc('6',s===4),hc('8',s===3)),'-',R('',QB,wd(s,3,'1',.2))])+pen(s===3?'9 − 8 = 1':'7 − 6 = ?','rose','write',.3);
+ }},
+
+{q:`32 ÷ 4 = ${BOX}`,ans:8,special:{28:"That's 32 − 4. ÷ means how many 4s fit into 32.",128:"That's 32 × 4. ÷ means how many 4s fit into 32."},
+ hint:"Not quite. Count up in 4s until you reach 32. How many 4s did you count?",
+ say:["32 ÷ 4 asks: <b>how many 4s fit into 32?</b> Let's count up in 4s.",
+      "1 × 4 = 4, 2 × 4 = 8, 3 × 4 = 12, 4 × 4 = 16.",
+      "Keep going: 20, 24, 28…",
+      "The next one is 32! Your turn! How many 4s make 32?"],
+ draw(s){
+  if(s===0) return pen('How many 4s fit into 32?','','write',0.2);
+  let h='<div class="ctab">';
+  const rows=[['1 × 4','4'],['2 × 4','8'],['3 × 4','12'],['4 × 4','16'],['5 × 4','20'],['6 × 4','24'],['7 × 4','28'],['? × 4','32']];
+  rows.forEach((r,i)=>{const k=i<4?1:i<7?2:3;const L=life(s,k,null,(k===1?i:k===2?i-4:0)*0.35+0.2,0,'fade');if(L){const c=`${L.c} ${i===7?'rose':''}`;h+=`<span class="${c}" ${sty(L)}>${r[0]}</span><span class="${c}" ${sty(L)}>= ${r[1]}</span>`;}});
+  return h+'</div>';
+ }},
+
+{q:`98 − ${BOX} = 36`,ans:62,special:{134:"That's 98 + 36. The box is a part, not the whole, so take away instead."},
+ hint:"Not quite. Work out 98 − 36: 8 − 6 in the ones and 9 − 3 in the tens.",
+ say:["Start with 98, take something away, and 36 is left. The whole bar is 98, made of the mystery number and 36.",
+      "To find a missing part, take the part you know away from the whole: 98 − 36.",
+      "Column subtraction. Ones: 8 − 6 = 2.",
+      "Your turn! Tens: 9 − 3. Check: your answer + 36 should make 98."],
+ draw(s){
+  if(s<2) return bar(s,0,'98',[{t:MQ,f:62},{t:'36 left',f:36}],0)+(s===1?pen('98 − 36','rose','write',.2):'');
+  return colm(3,[R('',hc('9',s===3),hc('8',s===2)),R('−',hc('3',s===3),hc('6',s===2)),'-',R('',QB,wd(s,2,'2',.2))])+pen(s===2?'8 − 6 = 2':'9 − 3 = ?','rose','write',.3);
+ }},
+
+{q:`${BOX} = 50 × 7`,ans:350,special:{57:"That's 50 + 7. The × sign means lots of: 7 lots of 50.",35:"So close! That's 5 × 7. 50 is 5 tens, so the answer is 35 tens.",3500:"That's too big. 50 is 5 tens, so the answer is 35 tens."},
+ hint:"Not quite. 5 × 7 = 35, so 50 × 7 is 35 tens.",
+ say:["The box is on the left, and that's fine! 50 is the same as <b>5 tens</b>. So 50 × 7 is 7 lots of 5 tens.",
+      "Here are 7 groups, each with 5 tens rods.",
+      "Count the tens: 5 × 7 = 35. So there are 35 tens altogether.",
+      "Your turn! How much are 35 tens worth? (Remember: 10 tens make 100.)"],
+ draw(s){
+  if(s===0) return pen(`${BOX} = 50 × 7`)+pen('50 = 5 tens','rose','write',.4);
+  let h='<div class="groups" style="gap:.4rem">';
+  for(let g=0;g<7;g++){h+=`<div class="grp" style="width:4.6rem;height:4.6rem;padding:8px;gap:2px">`;for(let j=0;j<5;j++)h+=el('span','rod',life(s,1,null,g*0.2+j*0.03),'','height:2.6rem;width:.55rem');h+='</div>';}
+  h+='</div>';
+  return h+pen(['','7 lots of 5 tens','5 × 7 = 35 tens','35 tens = ?'][s],s>=2?'rose':'','write',s===1?1.6:.3);
+ }},
+
+{q:`29 × 8 = ${BOX}`,ans:232,special:{37:"That's 29 + 8. The × sign means lots of: 29 lots of 8.",162:"So close! In the tens, did you add the 7 you carried?"},
+ hint:"Not quite. In the tens, work out 2 × 8 and add the 7 you carried.",
+ say:["Short multiplication! Multiply each digit by 8. Always start with the ones.",
+      "Ones: 9 × 8 = 72.",
+      "72 is 7 tens and 2 ones. Write the 2 in the ones column and carry the 7 over to the tens.",
+      "Your turn! Tens: 2 × 8, then add the 7 you carried. If it's 10 or more, the extra hundred goes in the hundreds column. What's the whole answer?"],
  draw(s){
   const o=s===1||s===2,t=s>=3;
-  let h=colm(4,[CR('','',carry(s,2,'2',0.7,'2.5rem','8.1rem',t),''),R('','',hc('9',t),hc('9',o)),R('×','','',hc('3',true)),'-',R('',QB,QB,wd(s,2,'7',0.1))]);
-  const notes=['','9 × 3 = 27','write 7, carry 2','9 × 3 + 2 = ?'];
+  let h=colm(4,[CR('','',carry(s,2,'7',0.7,'2.5rem','8.1rem',t),''),R('','',hc('2',t),hc('9',o)),R('×','','',hc('8',true)),'-',R('',QB,QB,wd(s,2,'2',0.1))]);
+  const notes=['','9 × 8 = 72','write 2, carry 7','2 × 8 + 7 = ?'];
   if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',0.2);
   return h;
  }},
 
-{q:`${fr(3,4)} of 36 = ${BOX}`,ans:27,special:{9:"That's one quarter. Three quarters is 3 of the groups.",12:"That's one third. This is quarters: share into 4 groups."},
- hint:"Not quite. One quarter of 36 is 9. Count the counters in 3 of the groups.",
+{q:`${fr(3,4)} of 24 = ${BOX}`,ans:18,special:{6:"That's one quarter. Three quarters is 3 of the groups.",8:"That's one third. This is quarters: share into 4 groups."},
+ hint:"Not quite. One quarter of 24 is 6. Count the counters in 3 of the groups.",
  say:["To find <b>three quarters</b>: first split into 4 equal groups to find one quarter. Then take <b>3</b> of the groups.",
-      "Here are 36 counters.",
+      "Here are 24 counters.",
       "Deal them out one at a time into 4 groups, just like dealing cards. Each group is one quarter.",
       "We want three quarters, so take 3 of the groups. Your turn! How many counters are in 3 groups altogether?"],
  draw(s){
-  return (s===0?pen('36 shared into 4 equal groups','','write',0.2):'')+dealGroups(s,36,4,1,2,3,3)+(s>=3?pen(`${fr(3,4)} of 36 = 3 groups = ?`,'rose','fade'):'');
+  return (s===0?pen('24 shared into 4 equal groups','','write',0.2):'')+dealGroups(s,24,4,1,2,3,3)+(s>=3?pen(`${fr(3,4)} of 24 = 3 groups = ?`,'rose','fade'):'');
  }},
 
-{q:`73 × 4 = ${BOX}`,ans:292,special:{77:"That's 73 + 4. The × sign means lots of: 73 lots of 4.",282:"So close! In the tens, did you add the 1 you carried?"},
- hint:"Not quite. In the tens, work out 7 × 4 and add the 1 you carried.",
- say:["Short multiplication! Multiply each digit by 4. Always start with the ones.",
-      "Ones: 3 × 4 = 12.",
-      "12 is 1 ten and 2 ones. Write the 2 in the ones column and carry the 1 over to the tens.",
-      "Your turn! Tens: 7 × 4, then add the 1 you carried. The tens and hundreds go in their columns. What's the whole answer?"],
+{q:`73 × 8 = ${BOX}`,ans:584,special:{81:"That's 73 + 8. The × sign means lots of: 73 lots of 8.",564:"So close! In the tens, did you add the 2 you carried?"},
+ hint:"Not quite. In the tens, work out 7 × 8 and add the 2 you carried.",
+ say:["Short multiplication! Multiply each digit by 8. Always start with the ones.",
+      "Ones: 3 × 8 = 24.",
+      "24 is 2 tens and 4 ones. Write the 4 in the ones column and carry the 2 over to the tens.",
+      "Your turn! Tens: 7 × 8, then add the 2 you carried. The tens and hundreds go in their columns. What's the whole answer?"],
  draw(s){
   const o=s===1||s===2,t=s>=3;
-  let h=colm(4,[CR('','',carry(s,2,'1',0.7,'2.5rem','8.1rem',t),''),R('','',hc('7',t),hc('3',o)),R('×','','',hc('4',true)),'-',R('',QB,QB,wd(s,2,'2',0.1))]);
-  const notes=['','3 × 4 = 12','write 2, carry 1','7 × 4 + 1 = ?'];
+  let h=colm(4,[CR('','',carry(s,2,'2',0.7,'2.5rem','8.1rem',t),''),R('','',hc('7',t),hc('3',o)),R('×','','',hc('8',true)),'-',R('',QB,QB,wd(s,2,'4',0.1))]);
+  const notes=['','3 × 8 = 24','write 4, carry 2','7 × 8 + 2 = ?'];
   if(notes[s]) h+=pen(notes[s],'rose',s<3?'write':'',0.2);
   return h;
  }}
@@ -1156,7 +1164,7 @@ function deal(s,n,groups,kDeal,kPick,picks){
   return h+'</div>';
 }
 
-/* ---------- the 44 questions (Autumn Test 10 and a multiplying challenge) ---------- */
+/* ---------- the 28 questions (Autumn Test 11) ---------- */
 function mults(d,s,k,hi=-1){
   if(s<k) return '';
   let h='<div class="mults">';
@@ -1246,420 +1254,343 @@ function areaGrid(s,a,b,c,d){
 const lines=(s,arr,last)=>arr.slice(0,s+1).map((t,k)=>pen(t,k===s&&s>0?'rose':'',k===s?'write':'',.3)).join('')+(last&&s===arr.length-1?'':'');
 
 const Q=[
-{q:`(65 − 6) × 3 = ${BOX}`,ans:177,special:{47:"Careful! Work out the brackets first: 65 − 6, then × 3.",213:"Careful! Work out the brackets first: 65 − 6 = 59. Then 59 × 3."},
- hint:"Not quite. Brackets first: 65 − 6 = 59. Then 59 × 3 is 60 × 3, take away 3.",
- say:["<b>Brackets first!</b> Always work out the part in brackets before anything else.",
-      "65 − 6 = 59. So now it's 59 × 3.",
-      "Trick: 59 is one less than 60. 60 × 3 = 180, so 59 × 3 is 3 less than that.",
-      "Your turn! What is 180 − 3?"],
- draw(s){return lines(s,['(65 − 6) × 3: brackets first','65 − 6 = 59, so 59 × 3','60 × 3 = 180','180 − 3 = ?']);}},
+{q:`14 + ${BOX} = 9 × 6`,ans:40,special:{68:"That's 54 + 14. The box is a part, so take away: 54 − 14.",54:"That's 9 × 6. Now find what you add to 14 to make it."},
+ hint:"Not quite. 9 × 6 = 54. Then 14 + ? = 54, so work out 54 − 14.",
+ say:["Both sides of = must be worth the same. Work out the side you can: 9 × 6.",
+      "9 × 6 = 54 (10 × 6 = 60, take away one 6). So now it's 14 + ? = 54.",
+      "14 add the mystery number makes 54. To find a missing part, take away: 54 − 14.",
+      "Your turn! What is 54 − 14?"],
+ draw(s){return lines(s,['work out 9 × 6 first','9 × 6 = 54, so 14 + ? = 54','? = 54 − 14','54 − 14 = ?']);}},
 
-{q:`7 = ${BOX} + 0.3`,ans:6.7,special:{7.3:"That's 7 + 0.3. The box is a part, so take away: 7 − 0.3.",4:"Careful: 0.3 is 3 tenths, not 3 ones. Take away 3 tenths."},
- hint:"Not quite. 7 is 70 tenths and 0.3 is 3 tenths. Work out 70 − 3 tenths.",
- say:["Something add 0.3 makes 7. As a bar: the whole is 7, made of the mystery number and 0.3.",
-      "To find a missing part, take away: 7 − 0.3.",
-      "Think in tenths: 7 wholes is <b>70 tenths</b>, and 0.3 is <b>3 tenths</b>.",
-      "Your turn! Work out 70 − 3. That's how many tenths are left. Write it as a decimal."],
+{q:`${BOX} = 25% of 80`,ans:20,special:{320:"That's 80 × 4. 25% is a quarter: divide by 4.",55:"That's 80 − 25. 25% means 25 out of every 100: a quarter."},
+ hint:"Not quite. 25% is one quarter. Work out 80 ÷ 4: half of 80, then half again.",
+ say:["<b>Per cent</b> means <b>out of 100</b>. So 25% means 25 out of every 100.",
+      `25 out of 100 is ${fr(25,100)}, which is the same as ${fr(1,4)}: one quarter.`,
+      "So 25% of 80 is one quarter of 80: split 80 into 4 equal parts.",
+      "Your turn! What is 80 ÷ 4? (Halve 80, then halve again.)"],
  draw(s){
-  let h=bar(s,0,'7',[{t:MQ,f:90},{t:'0.3',f:10,c:'hatch'}],0);
-  if(s>=1) h+=pen('7 − 0.3',s===1?'rose':'',s===1?'write':'',.2);
-  if(s>=2) h+=pen('70 tenths − 3 tenths','rose',s===2?'write':'',.2);
-  if(s>=3) h+=pen('70 − 3 = ? tenths','rose','fade');
+  if(s<2) return lines(s,['25% = 25 out of 100',`${fr(25,100)} = ${fr(1,4)}`]);
+  return bar(s,2,'80',[0,1,2,3].map(()=>({t:MQ,f:1})),2)+pen(s===2?'one quarter of 80':'80 ÷ 4 = ?','rose','write',.3);
+ }},
+
+{q:`1 − (0.2 + 0.3) = ${BOX}`,ans:0.5,special:{1.1:"Careful! Work out the brackets first: 0.2 + 0.3. Then take it away from 1.",0.9:"Careful! Work out the brackets first: 0.2 + 0.3, then take the whole bracket away."},
+ hint:"Not quite. Brackets first: 0.2 + 0.3 is 5 tenths. 1 whole is 10 tenths. Take 5 tenths away.",
+ say:["<b>Brackets first!</b> 0.2 + 0.3 is 2 tenths add 3 tenths.",
+      "2 tenths + 3 tenths = 5 tenths. So now it's 1 take away 5 tenths.",
+      "1 whole is 10 tenths.",
+      "Your turn! 10 tenths take away 5 tenths is how many tenths? Write it as a decimal."],
+ draw(s){return lines(s,['brackets first: 0.2 + 0.3','2 tenths + 3 tenths = 5 tenths','1 = 10 tenths','10 tenths − 5 tenths = ?']);}},
+
+{q:`20<sup>2</sup> = ${BOX}`,ans:400,special:{40:"Careful! 20² isn't 20 × 2. The little 2 means 20 × 20.",22:"Careful! 20² isn't 20 + 2. It means 20 × 20.",4000:"Too big! 2 × 2 = 4, so 20 × 20 is 4 hundreds."},
+ hint:"Not quite. 20 × 20 is 2 tens × 2 tens. 2 × 2 = 4, then × 10 × 10.",
+ say:["The little ² means <b>squared</b>: 20² means 20 × 20, <b>not</b> 20 × 2.",
+      "20 is 2 tens. So 20 × 20 is 2 tens × 2 tens.",
+      "2 × 2 = 4. And tens × tens makes <b>hundreds</b> (10 × 10 = 100).",
+      "Your turn! So 20 × 20 is 4 hundreds. How much is that?"],
+ draw(s){return lines(s,['20² = 20 × 20','20 = 2 tens','2 × 2 = 4,  10 × 10 = 100','4 hundreds = ?']);}},
+
+{q:`${fr(1,6)} × ${fr(3,4)} = ${BOX}`,ans:[3,24],frac:true,
+ hint:"Not quite. Multiply the tops (1 × 3) and multiply the bottoms (6 × 4). Then simplify if you can.",
+ say:[`To multiply fractions: <b>multiply the tops</b>, and <b>multiply the bottoms</b>. ${fr(1,6)} × ${fr(3,4)} means ${fr(1,6)} <b>of</b> ${fr(3,4)}.`,
+      `Draw a rectangle cut into 6 columns. Shade 1 of them blue: that's ${fr(1,6)}.`,
+      `Now cut it into 4 rows too, and shade 3 of the rows pink: that's ${fr(3,4)}. Where the colours overlap (purple) is the answer.`,
+      "Your turn! The purple pieces are 1 × 3, and all the pieces are 6 × 4. Write it as a fraction, then simplify: can the top and bottom both be divided by the same number?"],
+ draw(s){
+  if(s===0) return pen(`${fr(1,6)} × ${fr(3,4)}`)+pen('top × top, bottom × bottom','rose','write',.4);
+  return areaGrid(s,1,6,3,4)+pen(['',`${fr(1,6)}: 1 of 6 columns`,`purple = ${fr(1,6)} of ${fr(3,4)}`,`${fr('1 × 3','6 × 4')} = ${fr('?','?')}, then simplify`][s],'rose','write',s===2?1:.3);
+ }},
+
+{q:`4782 ÷ 100 = ${BOX}`,ans:47.82,special:{478.2:"That's ÷ 10. Dividing by 100 moves the digits two places.",478200:"That's × 100! Dividing makes the number smaller.",4.782:"Too far! ÷ 100 moves the digits two places, not three."},
+ hint:"Not quite. Move every digit of 4782 two places to the right. The decimal point stays still.",
+ say:["Dividing by 100 makes a number 100 times smaller: every digit moves <b>two places to the right</b>. Let's watch with 3561 first.",
+      "Here's 3561 in a place value grid.",
+      "÷ 100: every digit slides two places to the right.",
+      "3561 ÷ 100 = 35.61. The digits moved; the decimal point didn't.",
+      "Your turn! Do the same with 4782 ÷ 100."],
+ draw(s){
+  let h=s===0?pen('÷ 100: every digit moves 2 places right','','write',.2):'';
+  if(s>=1) h+=pvGrid(s,{cols:['Th','H','T','O','.','t','h'],from:{0:'3',1:'5',2:'6',3:'1'},shift:2,k0:1,kShift:2});
+  if(s===3) h+=pen('3561 ÷ 100 = 35.61','rose','write',.6);
+  if(s>=4) h+=pen('Your turn: 4782 ÷ 100 = ?','rose','fade');
   return h;
  }},
 
-{q:`11<sup>3</sup> = ${BOX}`,ans:1331,special:{33:"Careful! 11³ isn't 11 × 3. It means 11 × 11 × 11.",121:"That's 11². Cubed means × 11 one more time."},
- hint:"Not quite. 11 × 11 = 121. Then 121 × 11 is 121 × 10 + 121.",
- say:["The little ³ means <b>cubed</b>: 11³ means 11 × 11 × 11, <b>not</b> 11 × 3.",
-      "First, 11 × 11 = 121.",
-      "Now 121 × 11. Trick for × 11: × 10, then add one more lot. 121 × 10 = 1210.",
-      "Your turn! Add one more 121: what is 1210 + 121?"],
- draw(s){return lines(s,['11³ = 11 × 11 × 11','11 × 11 = 121','121 × 11 = 1210 + 121','1210 + 121 = ?']);}},
-
-{q:`${BOX} = 8 × (5 + 21)`,ans:208,special:{61:"Careful! Work out the brackets first: 5 + 21. Then × 8.",34:"That's 8 + 5 + 21. The brackets are added first, then multiplied by 8."},
- hint:"Not quite. Brackets first: 5 + 21 = 26. Then 8 × 26 = 8 × 20 + 8 × 6.",
- say:["The box is on the left, and that's fine. <b>Brackets first!</b> 5 + 21 = 26. So it's 8 × 26.",
-      "Split 26 into 20 and 6, and multiply each part by 8.",
-      "8 × 20 = 160 and 8 × 6 = 48.",
-      "Your turn! Add them: 160 + 48."],
- draw(s){return lines(s,['brackets first: 5 + 21 = 26','8 × 26 = 8 × 20 + 8 × 6','8 × 20 = 160,  8 × 6 = 48','160 + 48 = ?']);}},
-
-{q:`${BOX}<sup>2</sup> = 25`,ans:5,special:{12.5:"That's 25 ÷ 2. The little ² means a number times itself.",625:"That's 25². We need the number that, times itself, makes 25."},
- hint:"Not quite. Count how many tiles wide the 25-tile square is.",
- say:["We need a number that, times <b>itself</b>, makes 25. Imagine 25 tiles in a perfect square. How wide is it?",
-      "Try 3: a 3 by 3 square has 9 tiles. Too small.",
-      "Try 4: a 4 by 4 square has 16 tiles. Still too small.",
-      "One size bigger gives exactly 25 tiles. Your turn! How many tiles wide is this square?"],
+{q:`11 = 132 ÷ ${BOX}`,ans:12,special:{1452:"That's 132 × 11. 132 ÷ something = 11, so count how many 11s make 132.",121:"That's 132 − 11. Count how many 11s make 132."},
+ hint:"Not quite. How many 11s make 132? 11 × 11 = 121, so one more 11.",
+ say:["132 divided by something makes 11. So the question is: <b>how many 11s make 132?</b>",
+      "Count up in 11s: 10 × 11 = 110, 11 × 11 = 121.",
+      "Your turn! Add one more 11 to 121. How many 11s make 132?"],
  draw(s){
-  const n=[0,3,4,5][s],p=[0,0,3,4][s];
-  let h='<div class="sqg" style="grid-template-columns:repeat(5,1.7rem)">';
-  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const inside=r<n&&c<n,isNew=inside&&!(r<p&&c<p);h+=inside?`<span class="tl big ${isNew?'pop':''}" style="width:1.7rem;height:1.7rem;${isNew?`--d:${(r+c)*0.08}s`:''}"></span>`:'<span class="tl big blank" style="width:1.7rem;height:1.7rem"></span>';}
-  return h+'</div>'+pen(['? × ? = 25','3 × 3 = 9: too small','4 × 4 = 16: too small','? × ? = 25'][s],s===3?'rose':'','write',.5);
+  if(s===0) return pen(`11 = 132 ÷ ${BOX}`)+pen('how many 11s make 132?','rose','write',.4);
+  return tableRows(s,[['10 × 11','110'],['11 × 11','121'],['? × 11','132']],i=>i<2?1:2);
  }},
 
-{q:`5 − 2.14 = ${BOX}`,ans:2.86,special:{3.14:"Careful! You can't swap the digits round in a column. Write 5 as 5.00 and exchange.",7.14:"That's adding. This one is a take away.",2.96:"Careful with the exchanging: after exchanging, the tenths are 9 − 1."},
- hint:"Not quite. Write 5 as 5.00. After exchanging, work out 10 − 4, 9 − 1 and 4 − 2.",
- say:["Line up the decimal points. 5 is a whole number, so give it tenths and hundredths: 5 = 5.00.",
-      "Hundredths: 0 − 4? Not enough, and no tenths to exchange either. So go to the ones.",
-      "Exchange 1 one for 10 tenths: 5 becomes 4. Then exchange 1 tenth for 10 hundredths: the tenths become 9 and the hundredths become 10.",
-      "Your turn! Work out 10 − 4, 9 − 1 and 4 − 2. Don't forget the decimal point!"],
+fracQ(3,5,1,10,'-'),
+
+{q:`3 − 1.29 = ${BOX}`,ans:1.71,special:{2.29:"Careful! You can't swap the digits round in a column. Write 3 as 3.00 and exchange.",4.29:"That's adding. This one is a take away.",1.81:"Careful with the exchanging: after exchanging, the tenths are 9 − 2."},
+ hint:"Not quite. Write 3 as 3.00. After exchanging, work out 10 − 9, 9 − 2 and 2 − 1.",
+ say:["Line up the decimal points. 3 is a whole number, so give it tenths and hundredths: 3 = 3.00.",
+      "Hundredths: 0 − 9? Not enough, and no tenths to exchange either. So go to the ones.",
+      "Exchange 1 one for 10 tenths: 3 becomes 2. Then exchange 1 tenth for 10 hundredths: the tenths become 9 and the hundredths become 10.",
+      "Your turn! Work out 10 − 9, 9 − 2 and 2 − 1. Don't forget the decimal point!"],
  draw(s){
   const P={t:'.',c:'ptc'},ex=s>=2,a=s===2;
   const sup=d=>`<span class="sup ${a?'hop':''}" style="--d:${d}s;--hx:-3.4rem;--hy:0rem">1</span>`;
   let h=colm(['c','c','.','c','c'],[
-    CR('',ex?{t:`<span class="${a?'write':''}" ${a?D(.4):''}>4</span>`}:'','',ex?{t:`<span class="${a?'write':''}" ${a?D(1.6):''}>9</span>`}:'',''),
-    R('',{t:'5',c:ex?'strike '+(a?'anim':''):''},P,{t:(ex?sup(.9):'')+'<span class="rose">0</span>',c:(ex?'strike '+(a?'anim':''):'')}, {t:(ex?`<span class="sup ${a?'hop':''}" style="--d:2.1s;--hx:-2.5rem;--hy:0rem">1</span>`:'')+'<span class="rose">0</span>',c:s===1?'on':''}),
-    R('−','2',P,'1',hc('4',s===1)),
+    CR('',ex?{t:`<span class="${a?'write':''}" ${a?D(.4):''}>2</span>`}:'','',ex?{t:`<span class="${a?'write':''}" ${a?D(1.6):''}>9</span>`}:'',''),
+    R('',{t:'3',c:ex?'strike '+(a?'anim':''):''},P,{t:(ex?sup(.9):'')+'<span class="rose">0</span>',c:(ex?'strike '+(a?'anim':''):'')},{t:(ex?`<span class="sup ${a?'hop':''}" style="--d:2.1s;--hx:-2.5rem;--hy:0rem">1</span>`:'')+'<span class="rose">0</span>',c:s===1?'on':''}),
+    R('−','1',P,'2',hc('9',s===1)),
     '-',
     R('',QB,s>=3?{t:'<span class="rose pop">.</span>'}:'',QB,QB)
   ]);
-  return h+pen(['5 = 5.00','0 − 4? Nothing to exchange next door!','1 one → 10 tenths, 1 tenth → 10 hundredths','10 − 4,  9 − 1,  4 − 2'][s],s>=1?'rose':'','write',a?2.4:.3);
+  return h+pen(['3 = 3.00','0 − 9? Nothing to exchange next door!','1 one → 10 tenths, 1 tenth → 10 hundredths','10 − 9,  9 − 2,  2 − 1'][s],s>=1?'rose':'','write',a?2.4:.3);
  }},
 
-{q:`${fr(9,4)} − ${fr(5,4)} = ${BOX}`,ans:[4,4],frac:true,
- hint:"Not quite. The bottoms are the same, so take away the tops: 9 − 5. The bottom stays 4. Then simplify.",
- say:["Both fractions are in <b>quarters</b>, so the pieces are already the same size. Just take away the top numbers; the bottom stays 4.",
-      `Here's ${fr(9,4)}: 9 quarters. That's more than 2 whole bars!`,
-      `Take away ${fr(5,4)}: rub out 5 of the quarters.`,
-      "Your turn! How many quarters are left? Put it over 4. Then simplify: how many whole bars is that?"],
+{q:`44 + 10 = 6 × ${BOX}`,ans:9,special:{54:"That's 44 + 10. Now find what 6 is multiplied by to make it.",48:"That's 54 − 6. 6 × something = 54, so divide: 54 ÷ 6."},
+ hint:"Not quite. 44 + 10 = 54. Then 6 × ? = 54: count in 6s up to 54.",
+ say:["Both sides of = must be worth the same. Work out the side you can: 44 + 10 = 54.",
+      "So 6 × ? = 54. How many 6s make 54? Count up in 6s: 6, 12, 18, 24, 30…",
+      "Keep going: 36, 42, 48…",
+      "The next one is 54! Your turn! How many 6s make 54?"],
  draw(s){
-  if(s===0) return pen(`${fr(9,4)} − ${fr(5,4)}`)+pen('same bottom number: take away the tops','rose','write',.4);
-  let h='<div class="fwrap" style="display:flex;flex-direction:column;gap:6px">';
-  for(let k=0;k<3;k++){h+='<div class="fbar" style="grid-template-columns:repeat(4,1fr)">';for(let i=0;i<4;i++){const p=k*4+i;if(p>=9){h+='<i></i>';continue;}const gone=s>=2&&p>=4;h+=`<i><b class="${s===1?'pop':''} ${gone?(s===2?'away':'gone'):''}" style="--d:${s===1?p*0.1:s===2?(p-4)*0.25:0}s"></b></i>`;}h+='</div>';}
-  return h+'</div>'+pen(['',`${fr(9,4)}`,`${fr(9,4)} − ${fr(5,4)}`,`${fr('?',4)} left, then simplify`][s],'rose','write',.4);
+  if(s===0) return pen(`44 + 10 = 6 × ${BOX}`)+pen('44 + 10 = 54','rose','write',.4);
+  return tableRows(s,[['1 × 6','6'],['2 × 6','12'],['3 × 6','18'],['4 × 6','24'],['5 × 6','30'],['6 × 6','36'],['7 × 6','42'],['8 × 6','48'],['? × 6','54']],i=>i<5?1:i<8?2:3);
  }},
 
-{q:`${BOX} ÷ 8 = 3`,ans:24,special:{11:"That's 8 + 3. The box is the number you start with: 8 lots of 3.",5:"That's 8 − 3. The box is the number you start with: 8 lots of 3."},
- hint:"Not quite. The whole is 8 lots of 3: work out 8 × 3.",
- say:["The box is the number we <b>start</b> with. Split it into 8 equal groups and there are 3 in each group.",
-      "As a bar: the whole is split into 8 equal parts, and each part is worth 3.",
-      "To find the whole, do the opposite of dividing: <b>multiply</b>. That's 8 lots of 3.",
-      "Your turn! What is 8 × 3? Check: your answer ÷ 8 should give 3."],
+{q:`5<sup>3</sup> = ${BOX}`,ans:125,special:{15:"Careful! 5³ isn't 5 × 3. It means 5 × 5 × 5.",25:"That's 5². Cubed means × 5 one more time."},
+ hint:"Not quite. 5 × 5 = 25. Now work out 25 × 5.",
+ say:["The little ³ means <b>cubed</b>: 5³ means 5 × 5 × 5, <b>not</b> 5 × 3.",
+      "First, 5 × 5 = 25. That's one layer of a 5 by 5 by 5 cube.",
+      "There are 5 layers of 25. Trick: 25 is a quarter of 100, so 4 lots of 25 make 100.",
+      "Your turn! 5 lots of 25 is 100 + 25. What is it?"],
  draw(s){
-  let h=pen(`${BOX} ÷ 8 = 3`);
-  if(s>=1) h+=bar(s,1,MQ,Array.from({length:8},()=>({t:'3',f:1})),1);
-  if(s>=2) h+=pen(s===2?'8 lots of 3':'8 × 3 = ?','rose','write',.4);
-  return h;
+  if(s===0) return pen('5³ = 5 × 5 × 5')+pen('not 5 × 3!','rose','write',.5);
+  return tiles(5,s===1)+pen(['','one layer: 5 × 5 = 25','4 × 25 = 100','5 × 25 = 100 + 25 = ?'][s],'rose','write',s===1?1.2:.3);
  }},
 
-{q:`${fr(4,10)} × ${fr(3,5)} = ${BOX}`,ans:[12,50],frac:true,
- hint:"Not quite. Multiply the tops (4 × 3) and multiply the bottoms (10 × 5). Then simplify if you can.",
- say:[`To multiply fractions: <b>multiply the tops</b>, and <b>multiply the bottoms</b>. ${fr(4,10)} × ${fr(3,5)} means ${fr(4,10)} <b>of</b> ${fr(3,5)}.`,
-      `Draw a rectangle cut into 10 columns. Shade 4 of them blue: that's ${fr(4,10)}.`,
-      `Now cut it into 5 rows too, and shade 3 of the rows pink: that's ${fr(3,5)}. Where the colours overlap (purple) is the answer.`,
-      "Your turn! The purple pieces are 4 × 3, and all the pieces are 10 × 5. Write it as a fraction, then simplify: can the top and bottom both be divided by the same number?"],
+{q:`${BOX} = ${fr(2,7)} of 56`,ans:16,special:{8:"That's one seventh. Two sevenths is 2 of the parts.",112:"That's 56 × 2. First find one seventh: 56 ÷ 7."},
+ hint:"Not quite. One seventh of 56 is 56 ÷ 7. Then take 2 of those parts.",
+ say:[`To find ${fr(2,7)} of 56: first find <b>one seventh</b> by dividing by 7. Then take 2 of those sevenths.`,
+      "Split 56 into 7 equal parts. Each part is one seventh: 56 ÷ 7.",
+      "Now shade 2 of the parts. That's two sevenths.",
+      "Your turn! Work out one part (56 ÷ 7), then multiply it by 2."],
  draw(s){
-  if(s===0) return pen(`${fr(4,10)} × ${fr(3,5)}`)+pen('top × top, bottom × bottom','rose','write',.4);
-  return areaGrid(s,4,10,3,5)+pen(['',`${fr(4,10)}: 4 of 10 columns`,`purple = ${fr(4,10)} of ${fr(3,5)}`,`${fr('4 × 3','10 × 5')} = ${fr('?','?')}, then simplify`][s],'rose','write',s===2?1:.3);
- }},
-
-{q:`320 = 32${NB}000 ÷ ${BOX}`,ans:100,special:{10:"÷ 10 only makes 3200. Count the places again.",1000:"÷ 1000 would make 32. Count the places again."},
- hint:"Not quite. 32 000 ÷ 10 = 3200, and ÷ 10 again = 320. So what did we divide by?",
- say:["32 000 divided by something makes 320. Each ÷ 10 moves every digit <b>one place to the right</b>.",
-      "32 000 ÷ 10 = 3200. That's one place. Not small enough yet!",
-      "3200 ÷ 10 = 320. That's two places, and we've reached 320.",
-      "Your turn! We divided by 10, then by 10 again. What's that the same as dividing by?"],
- draw(s){return lines(s,[`32${NB}000 ÷ ? = 320`,`32${NB}000 ÷ 10 = 3200`,'3200 ÷ 10 = 320','÷ 10, then ÷ 10 = ÷ ?']);}},
-
-{q:`${fr(3,6)} of 42 = ${BOX}`,ans:21,special:{7:"That's one sixth. Three sixths is 3 of the parts.",126:"That's 42 × 3. First find one sixth: 42 ÷ 6."},
- hint:"Not quite. One sixth of 42 is 42 ÷ 6 = 7. Then take 3 of those parts.",
- say:[`To find ${fr(3,6)} of 42: first find <b>one sixth</b> by dividing by 6. Then take 3 of those sixths.`,
-      "Split 42 into 6 equal parts. Each part is 42 ÷ 6.",
-      "Now shade 3 of the parts. That's three sixths. (Did you spot it? Three sixths is the same as one half!)",
-      "Your turn! Work out one part (42 ÷ 6), then multiply it by 3. Or just find half of 42."],
- draw(s){
-  let h=`<div class="bm"><div class="whole ${s===0?'fade':''}">42</div>`;
-  if(s>=1){h+='<div class="parts">';for(let i=0;i<6;i++){const sh=s>=2&&i<3;h+=`<div class="part ${sh?'shade':''} ${s===1?'pop':''}" style="flex:1 1 0px;--d:${s===1?0.2+i*0.1:0}s">${MQ}</div>`;}h+='</div>';}
+  let h=`<div class="bm"><div class="whole ${s===0?'fade':''}">56</div>`;
+  if(s>=1){h+='<div class="parts">';for(let i=0;i<7;i++){const sh=s>=2&&i<2;h+=`<div class="part ${sh?'shade':''} ${s===1?'pop':''}" style="flex:1 1 0px;--d:${s===1?0.2+i*0.1:0}s">${MQ}</div>`;}h+='</div>';}
   h+='</div>';
-  return h+pen([`${fr(3,6)} of 42`,'6 equal parts: 42 ÷ 6 each',`3 parts: ${fr(3,6)} = ${fr(1,2)}`,'3 × (42 ÷ 6) = ?'][s],s>=2?'rose':'','write',.5);
+  return h+pen([`${fr(2,7)} of 56`,'7 equal parts: 56 ÷ 7 each','shade 2 parts','2 × (56 ÷ 7) = ?'][s],s>=2?'rose':'','write',.5);
  }},
 
-{q:`${BOX} = 3<sup>3</sup> + 5`,ans:32,special:{14:"Careful! 3³ isn't 3 × 3. It means 3 × 3 × 3.",9:"That's 3 × 3 only. Cubed means 3 × 3 × 3, then add 5."},
- hint:"Not quite. 3³ = 3 × 3 × 3. Work that out, then add 5.",
- say:["The box is on the left, and that's fine. Powers come before adding, so work out 3³ first.",
-      "3³ means 3 × 3 × 3, <b>not</b> 3 × 3. First, 3 × 3 = 9.",
-      "Your turn! Now 9 × 3. Then add 5."],
- draw(s){return lines(s,['3³ first, then + 5','3 × 3 = 9','9 × 3 = ?   then + 5']);}},
-
-{q:`43.6 ÷ 1000 = ${BOX}`,ans:0.0436,special:{0.436:"That's ÷ 100. ÷ 1000 moves the digits three places.",0.00436:"Too far! ÷ 1000 moves the digits three places, not four.",43600:"That's × 1000. Dividing makes the number smaller."},
- hint:"Not quite. Move every digit of 43.6 three places to the right, and fill the empty places with zeros.",
- say:["Dividing by 1000 makes a number 1000 times smaller: every digit moves <b>three places to the right</b>. Let's watch with 52.8 first.",
-      "Here's 52.8 in a place value grid.",
+{q:`3912.5 ÷ 1000 = ${BOX}`,ans:3.9125,special:{39.125:"That's ÷ 100. ÷ 1000 moves the digits three places.",0.39125:"Too far! ÷ 1000 moves the digits three places, not four.",3912500:"That's × 1000. Dividing makes the number smaller."},
+ hint:"Not quite. Move every digit of 3912.5 three places to the right. The decimal point stays still.",
+ say:["Dividing by 1000 makes a number 1000 times smaller: every digit moves <b>three places to the right</b>. Let's watch with 2784.3 first.",
+      "Here's 2784.3 in a place value grid.",
       "÷ 1000: every digit slides three places to the right.",
-      "The ones and tenths are empty now, so fill them with zeros as placeholders. 52.8 ÷ 1000 = 0.0528.",
-      "Your turn! Do the same with 43.6 ÷ 1000."],
+      "2784.3 ÷ 1000 = 2.7843. The digits moved; the decimal point didn't.",
+      "Your turn! Do the same with 3912.5 ÷ 1000."],
  draw(s){
   let h=s===0?pen('÷ 1000: every digit moves 3 places right','','write',.2):'';
-  if(s>=1) h+=pvGrid(s,{cols:['T','O','.','t','h','th','tth'],from:{0:'5',1:'2',3:'8'},shift:3,k0:1,kShift:2,zeros:[{i:1,k:3},{i:3,k:3}]});
-  if(s===3) h+=pen('52.8 ÷ 1000 = 0.0528','rose','write',.6);
-  if(s>=4) h+=pen('Your turn: 43.6 ÷ 1000 = ?','rose','fade');
+  if(s>=1) h+=pvGrid(s,{cols:['Th','H','T','O','.','t','h','th','tth'],from:{0:'2',1:'7',2:'8',3:'4',5:'3'},shift:3,k0:1,kShift:2});
+  if(s===3) h+=pen('2784.3 ÷ 1000 = 2.7843','rose','write',.6);
+  if(s>=4) h+=pen('Your turn: 3912.5 ÷ 1000 = ?','rose','fade');
   return h;
  }},
 
-{q:`121 ÷ (20 − 9) = ${BOX}`,ans:11,special:{121:"Work out the brackets first: 20 − 9 = 11. Then 121 ÷ 11."},
- hint:"Not quite. Brackets first: 20 − 9 = 11. Then how many 11s make 121?",
- say:["<b>Brackets first!</b> 20 − 9 = 11. So now it's 121 ÷ 11.",
-      "121 ÷ 11 asks: how many 11s make 121? Count up in 11s: 9 × 11 = 99, 10 × 11 = 110.",
-      "Your turn! Add one more 11 to 110. How many 11s make 121?"],
+{q:`${fr(13,9)} − ${fr(2,18)} = ${BOX}`,ans:[24,18],frac:true,
+ hint:"Not quite. Change 13/9 into eighteenths (× 2 top and bottom), then take away 2. Then simplify.",
+ say:["The denominators are different: ninths and eighteenths. 18 is 9 × 2, so change the ninths into eighteenths: multiply the top and the bottom by 2.",
+      `${fr(13,9)} is more than a whole: one full bar of ninths and 4 more ninths. Cut every ninth into 2 smaller pieces: now the bars are in eighteenths.`,
+      `Now both fractions are in eighteenths, so take away the top numbers. The bottom stays 18.`,
+      "Your turn! Count the shaded eighteenths (or work out 13 × 2), take away 2, and put it over 18. Then simplify, and you can write it as a mixed number too."],
  draw(s){
-  if(s===0) return pen('121 ÷ (20 − 9)')+pen('brackets first: 20 − 9 = 11','rose','write',.4);
-  return tableRows(s,[['9 × 11','99'],['10 × 11','110'],['? × 11','121']],i=>i<2?1:2);
+  if(s===0) return pen(`${fr(13,9)} − ${fr(2,18)}`)+pen(`${fr(13,9)} = ${fr('?',18)}`,'rose','write',.4);
+  let h=splitBar(s,{n:9,m:2,shade:9,k0:1,kShade:1,kSplit:1})+splitBar(s,{n:9,m:2,shade:4,k0:1,kShade:1,kSplit:1});
+  return h+pen(['',`${fr(13,9)} = ${fr('?',18)}`,`${fr('?',18)} − ${fr(2,18)}`,`${fr('?',18)} − ${fr(2,18)} = ${fr('?',18)}, then simplify`][s],'rose','write',s===1?1.2:.3);
  }},
 
-fracQ(3,12,17,24,'+'),
-
-{q:`${BOX} = 47.43 × 1000`,ans:47430,special:{4743:"That's × 100. × 1000 moves the digits three places.",474300:"Too far! × 1000 moves the digits three places, not four.",0.04743:"That's ÷ 1000. Multiplying makes the number bigger."},
- hint:"Not quite. Move every digit of 47.43 three places to the left, and fill the gap with a 0.",
- say:["The box is on the left, so just work out 47.43 × 1000. × 1000 moves every digit <b>three places to the left</b>. Let's watch with 36.25 first.",
-      "Here's 36.25 in a place value grid.",
-      "× 1000: every digit slides three places to the left.",
-      "The ones are empty now, so put a 0 there as a placeholder. 36.25 × 1000 = 36 250.",
-      "Your turn! Do the same with 47.43 × 1000."],
+{q:`2<sup>3</sup> = ${BOX} − 5`,ans:13,special:{1:"Careful! 2³ isn't 2 × 3. It means 2 × 2 × 2.",3:"That's 8 − 5. The box is the number you start with, so add instead.",11:"Careful! 2³ is 2 × 2 × 2, not 2 × 3."},
+ hint:"Not quite. 2³ = 2 × 2 × 2 = 8. Then 8 = ? − 5, so add: 8 + 5.",
+ say:["Work out the side you can: 2³ means 2 × 2 × 2, <b>not</b> 2 × 3.",
+      "2 × 2 = 4, and 4 × 2 = 8. So now it's 8 = ? − 5.",
+      "Start with the mystery number, take away 5, and 8 is left. So the mystery number is the whole: made of 8 and 5.",
+      "Your turn! To find the whole, add the parts: 8 + 5."],
  draw(s){
-  let h=s===0?pen('× 1000: every digit moves 3 places left','','write',.2):'';
-  if(s>=1) h+=pvGrid(s,{cols:['TTh','Th','H','T','O','.','t','h'],from:{3:'3',4:'6',6:'2',7:'5'},shift:-3,k0:1,kShift:2,zeros:[{i:4,k:3}]});
-  if(s===3) h+=pen(`36.25 × 1000 = 36${NB}250`,'rose','write',.6);
-  if(s>=4) h+=pen('Your turn: 47.43 × 1000 = ?','rose','fade');
-  return h;
+  if(s<2) return lines(s,['2³ = 2 × 2 × 2','2 × 2 × 2 = 8, so 8 = ? − 5']);
+  return bar(s,2,MQ,[{t:'8 left',f:60},{t:'5',f:40,c:'hatch'}],2)+pen(s===2?'start with ?, take 5 away, 8 left':'8 + 5 = ?','rose','write',.4);
  }},
 
-{q:`${fr(4,8)} of 106 = ${BOX}`,ans:53,special:{212:"That's 106 × 2. Four eighths is half, so halve 106.",13.25:"That's one eighth. Four eighths is 4 of those, which is the same as a half."},
- hint:"Not quite. 4/8 is the same as 1/2. Half of 106 is half of 100 and half of 6.",
- say:[`${fr(4,8)} looks tricky, but look at this bar: 8 pieces with 4 shaded.`,
-      `4 out of 8 pieces is exactly half the bar. So ${fr(4,8)} = ${fr(1,2)}.`,
-      `So ${fr(4,8)} of 106 is the same as half of 106.`,
-      "Your turn! Half of 100 is 50. What's half of 6? Add them."],
+{q:`${fr(4,6)} of 138 = ${BOX}`,ans:92,special:{23:"That's one sixth. Four sixths is 4 of the parts.",552:"That's 138 × 4. First find one sixth: 138 ÷ 6."},
+ hint:"Not quite. One sixth of 138 is 138 ÷ 6 = 23. Then take 4 of those parts.",
+ say:[`To find ${fr(4,6)} of 138: first find <b>one sixth</b> by dividing by 6. Then take 4 of those sixths.`,
+      "Split 138 into 6 equal parts. Each part is 138 ÷ 6. Bus stop: 6 into 1? No. 6 into 13 is 2, remainder 1…",
+      "Now shade 4 of the parts. That's four sixths.",
+      "Your turn! Finish 138 ÷ 6 to find one part, then multiply it by 4."],
  draw(s){
-  let h='<div class="fwrap"><div class="fbar" style="grid-template-columns:repeat(8,1fr)">';
-  for(let i=0;i<8;i++)h+=`<i>${i<4?`<b class="${s===0?'pop':''}" ${s===0?D(i*0.15):''}></b>`:''}</i>`;
-  h+='</div></div>';
-  return h+pen([`${fr(4,8)}`,`${fr(4,8)} = ${fr(1,2)}`,'half of 106','half of 100 + half of 6 = ?'][s],s>=1?'rose':'','write',.4);
+  let h=`<div class="bm"><div class="whole ${s===0?'fade':''}">138</div>`;
+  if(s>=1){h+='<div class="parts">';for(let i=0;i<6;i++){const sh=s>=2&&i<4;h+=`<div class="part ${sh?'shade':''} ${s===1?'pop':''}" style="flex:1 1 0px;--d:${s===1?0.2+i*0.1:0}s">${MQ}</div>`;}h+='</div>';}
+  h+='</div>';
+  return h+pen([`${fr(4,6)} of 138`,'6 equal parts: 138 ÷ 6 each','shade 4 parts','4 × (138 ÷ 6) = ?'][s],s>=2?'rose':'','write',.5);
  }},
 
-{q:`8 × ${BOX} = 640`,ans:80,special:{8:"Close! 8 × 8 = 64. But we need 640, which is 64 tens.",5120:"That's 640 × 8. Divide instead: 640 ÷ 8."},
- hint:"Not quite. 640 is 64 tens. 64 ÷ 8 = 8, so the answer is 8 tens.",
- say:["8 times something makes 640. Do the opposite: <b>divide</b>. 640 ÷ 8.",
-      "640 is the same as <b>64 tens</b>.",
-      "64 ÷ 8 = 8. So 64 tens ÷ 8 = 8 tens.",
-      "Your turn! How much are 8 tens worth?"],
- draw(s){return lines(s,['? = 640 ÷ 8','640 = 64 tens','64 ÷ 8 = 8, so 8 tens','8 tens = ?']);}},
+{q:`45% of 120 = ${BOX}`,ans:54,special:{75:"That's 120 − 45. 45% means 45 out of every 100.",5400:"That's 45 × 120. Find 10% first, then build up to 45%."},
+ hint:"Not quite. 10% of 120 = 12, so 40% = 48. 5% is half of 10% = 6. Add 48 + 6.",
+ say:["Build up the percentage from easy pieces. First, <b>10%</b> is one tenth: 120 ÷ 10 = 12.",
+      "45% = 40% + 5%. 40% is 4 lots of 10%: 4 × 12 = 48.",
+      "5% is half of 10%: half of 12 = 6.",
+      "Your turn! Add them: 40% + 5% = 48 + 6."],
+ draw(s){return lines(s,['10% of 120 = 12','40% = 4 × 12 = 48','5% = half of 12 = 6','45% = 48 + 6 = ?']);}},
 
-{q:`37.9 = 32.4 + ${BOX}`,ans:5.5,special:{70.3:"That's 37.9 + 32.4. The box is a part, so take away instead.",4.5:"Careful: 7 − 2 in the ones, and 9 − 4 in the tenths."},
- hint:"Not quite. Work out 37.9 − 32.4: 9 − 4 in the tenths, 7 − 2 in the ones, 3 − 3 in the tens.",
- say:["32.4 add something makes 37.9. To find a missing part, take away: 37.9 − 32.4.",
-      "Line up the decimal points. Tenths: 9 − 4 = 5.",
-      "Your turn! Ones: 7 − 2. Tens: 3 − 3. Don't forget the decimal point!"],
+{q:`180 = ${BOX} × 60`,ans:3,special:{10800:"That's 180 × 60. Something × 60 makes 180, so divide instead.",120:"That's 180 − 60. How many 60s make 180?"},
+ hint:"Not quite. How many 60s make 180? Count in 60s: 60, 120…",
+ say:["Something × 60 makes 180. So the question is: <b>how many 60s make 180?</b>",
+      "Tens trick: 180 is 18 tens and 60 is 6 tens. So it's the same as asking how many 6s make 18.",
+      "Your turn! How many 6s make 18? (Count: 6, 12…)"],
+ draw(s){return lines(s,[`180 = ${BOX} × 60`,'18 tens and 6 tens: how many 6s make 18?','6, 12, 18: how many?']);}},
+
+{q:`15 + ${BOX} = (4 × 4) + 5`,ans:6,special:{36:"That's 21 + 15. The box is a part, so take away: 21 − 15.",21:"That's (4 × 4) + 5. Now find what you add to 15 to make it.",14:"Careful! 4 × 4 isn't 8. Work out the brackets: 4 × 4 = 16."},
+ hint:"Not quite. (4 × 4) + 5 = 16 + 5 = 21. Then 15 + ? = 21.",
+ say:["<b>Brackets first!</b> 4 × 4 = 16.",
+      "16 + 5 = 21. So now it's 15 + ? = 21.",
+      "Your turn! What do you add to 15 to make 21? (21 − 15)"],
+ draw(s){return lines(s,['brackets first: 4 × 4 = 16','16 + 5 = 21, so 15 + ? = 21','21 − 15 = ?']);}},
+
+{q:`4165 ÷ 5 = ${BOX}`,ans:833,special:{8330:"Too big! 5 doesn't go into 4, so the answer has only 3 digits."},
+ hint:"Not quite. 41 ÷ 5 = 8 r 1, then 16 ÷ 5 = 3 r 1, then 15 ÷ 5.",
+ say:["Bus stop method. 5 waits outside, and 4165 goes inside.",
+      "How many 5s go into 4? None! So carry the 4 over to make 41.",
+      "How many 5s go into 41? 5 × 8 = 40, so 8, with 1 left over. Write 8 on top and carry the 1 to make 16.",
+      "Your turn! How many 5s go into 16? Carry the remainder, then finish with the last digit. What's the answer?"],
  draw(s){
-  const P={t:'.',c:'ptc'};
-  let h=colm(['c','c','c','.','c'],[R('','3',hc('7',s===2),P,hc('9',s===1)),R('−','3',hc('2',s===2),P,hc('4',s===1)),'-',R('',QB,QB,s>=2?{t:'<span class="rose pop">.</span>'}:'',wd(s,1,'5',.2))]);
-  return h+pen(['37.9 − 32.4','9 − 4 = 5','7 − 2 = ?   3 − 3 = ?'][s],s>=1?'rose':'','write',.3);
+  let h=bus(s,{dv:'5',ds:['4','1','6','5'],k0:0,top:[null,{w:2,t:'8'},{q:3},{q:3}],carries:[{i:1,t:'4',k:1},{i:2,t:'1',k:2,d:1}],hl:s=>[-1,0,1,2][s]});
+  return h+pen(['',"5 into 4? Doesn't go. Carry 4.",'41 ÷ 5 = 8 r 1: write 8, carry 1','16 ÷ 5 = ?   …keep going'][s],'rose','write',.6);
  }},
 
-{q:`25% of 60 = ${BOX}`,ans:15,special:{240:"That's 60 × 4. 25% is a quarter: divide by 4.",35:"That's 60 − 25. 25% means 25 out of every 100: a quarter."},
- hint:"Not quite. 25% is one quarter. Work out 60 ÷ 4: half of 60, then half again.",
- say:["<b>Per cent</b> means <b>out of 100</b>. So 25% means 25 out of every 100.",
-      `25 out of 100 is ${fr(25,100)}, which is the same as ${fr(1,4)}: one quarter.`,
-      "So 25% of 60 is one quarter of 60: split 60 into 4 equal parts.",
-      "Your turn! What is 60 ÷ 4? (Halve 60, then halve again.)"],
- draw(s){
-  if(s<2) return lines(s,['25% = 25 out of 100',`${fr(25,100)} = ${fr(1,4)}`]);
-  return bar(s,2,'60',[0,1,2,3].map(()=>({t:MQ,f:1})),2)+pen(s===2?'one quarter of 60':'60 ÷ 4 = ?','rose','write',.3);
- }},
-
-{q:`4782 − ${BOX} = 946`,ans:3836,special:{5728:"That's 4782 + 946. The box is a part, not the whole, so take away instead.",4244:"Careful! You can't swap the digits round in a column. When the top digit is smaller, exchange from the next column."},
- hint:"Not quite. Work out 4782 − 946. You'll need to exchange in the ones and in the hundreds.",
- say:["Start with 4782, take something away, and 946 is left. To find the missing part, take away: 4782 − 946.",
-      "Line up from the right. Ones: 2 − 6? Not enough ones! Exchange 1 ten for 10 ones. The 8 tens become 7, and the ones become 12.",
-      "Your turn! 12 − 6 in the ones, then 7 − 4 in the tens. In the hundreds, 7 − 9 needs another exchange from the thousands! Check: your answer + 946 should make 4782."],
- draw(s){
-  if(s===0) return pen(`4782 − ${BOX} = 946`)+bar(s,0,'4782',[{t:MQ,f:80},{t:'946 left',f:20}],0)+pen('4782 − 946','rose','write',.4);
-  const a=s===1;
-  let h=colm(5,[
-    CR('','','',{t:`<span class="${a?'write':''}" ${a?D(.4):''}>7</span>`},''),
-    R('','4','7',{t:'8',c:'strike '+(a?'anim':'')},{t:`<span class="sup ${a?'hop':''}" style="--d:.9s;--hx:-2.5rem;--hy:0rem">1</span>2`,c:'on'}),
-    R('−','','9','4',hc('6',true)),
-    '-',
-    R('',QB,QB,QB,QB)
-  ]);
-  return h+pen(a?'2 − 6? Exchange: 8 tens → 7, 2 → 12':'12 − 6, 7 − 4, then exchange again','rose','write',a?1.3:.3);
- }},
-
-{q:`3453 × 24 = ${BOX}`,ans:82872,
- hint:"Not quite. Check both rows (3453 × 4 and 3453 × 20), then add them carefully.",
- say:["Long multiplication! 3453 × 24 is 3453 × 4, plus 3453 × 20. Two rows, then add them.",
-      "Row 1 is 3453 × 4. Ones: 3 × 4 = 12. Write the 2 and carry the 1.",
-      "Row 2 is 3453 × 20. We're multiplying by 2 <b>tens</b>, so put a <b>0</b> placeholder in the ones first.",
-      "Now multiply by 2. 3 × 2 = 6, which goes in the tens.",
+{q:`453 × 63 = ${BOX}`,ans:28539,
+ hint:"Not quite. Check both rows (453 × 3 and 453 × 60), then add them carefully.",
+ say:["Long multiplication! 453 × 63 is 453 × 3, plus 453 × 60. Two rows, then add them.",
+      "Row 1 is 453 × 3. Ones: 3 × 3 = 9.",
+      "Row 2 is 453 × 60. We're multiplying by 6 <b>tens</b>, so put a <b>0</b> placeholder in the ones first.",
+      "Now multiply by 6. 3 × 6 = 18: write the 8 in the tens and carry the 1.",
       "Your turn! Finish both rows, adding carries as you go, then add the two rows together."],
  draw(s){
-  let h=colm(7,[
-    CR('','','','','',carry(s,1,'1',0.9,'2.1rem','7.2rem',false),''),
-    R('','','',hc('3',false),hc('4',false),hc('5',false),hc('3',s===1||s===3)),
-    R('×','','','','',hc('2',s===2||s===3),hc('4',s===1)),
-    '-',
-    R(rl('×4'),'',QB,QB,QB,QB,wd(s,1,'2',.2)),
-    R(rl('×20'),'',QB,QB,QB,wd(s,3,'6',.2),wd(s,2,'0',.2)),
-    '-',
-    R('','',QB,QB,QB,QB,QB)
-  ],'tight');
-  return h+pen(['3453 × 4, then 3453 × 20','3 × 4 = 12: write 2, carry 1','0 placeholder','3 × 2 = 6','finish both rows, then add'][s],s>=1?'rose':'','write',.5);
- }},
-
-{q:`2904 × 8 = ${BOX}`,ans:23232,
- hint:"Not quite. Check each column, and remember to add the carries. 0 × 8 = 0, but you still add the carry.",
- say:["Short multiplication. Multiply each digit by 8, starting with the ones.",
-      "Ones: 4 × 8 = 32. Write the 2 and carry the 3 into the tens.",
-      "Tens: 0 × 8 = 0. But don't forget the 3 you carried!",
-      "Your turn! Finish the tens, then the hundreds (9 × 8) and the thousands (2 × 8), adding any carries. What's the answer?"],
- draw(s){
+  const r2h=s>=3?{t:QB.t+`<span class="sub ${s===3?'hop':''}" style="--d:.9s;--hx:2.1rem;--hy:0rem">1</span>`}:QB;
   let h=colm(6,[
-    CR('','','','',carry(s,1,'3',0.9,'2.1rem','7.2rem',s===2),''),
-    R('','','2','9',hc('0',s===2),hc('4',s===1)),
-    R('×','','','','',hc('8',true)),
+    R('','','',hc('4',false),hc('5',false),hc('3',s===1||s===3)),
+    R('×','','','',hc('6',s===2||s===3),hc('3',s===1)),
     '-',
-    R('',QB,QB,QB,QB,wd(s,1,'2',.2))
-  ],'tight');
-  return h+pen(['','4 × 8 = 32: write 2, carry 3','0 × 8 + the carried 3','keep going left, adding carries'][s],'rose',s<3?'write':'',.5);
- }},
-
-{q:`7642 ÷ 8 = ${BOX}`,ans:955.25,rem:[955,2],special:{955:"So close! There's something left over at the end. Write it as a remainder, like 123 r 4."},
- hint:"Not quite. 76 ÷ 8 = 9 r 4, then 44 ÷ 8 = 5 r 4, then 42 ÷ 8. Write what's left over as a remainder.",
- say:["Bus stop method. 8 waits outside, and 7642 goes inside.",
-      "How many 8s go into 7? None! So carry the 7 over to make 76.",
-      "How many 8s go into 76? 8 × 9 = 72, so 9, with 4 left over. Write 9 on top and carry the 4 to make 44.",
-      "Your turn! How many 8s go into 44? Carry the remainder, then do the last digit. This one doesn't divide exactly: write what's left over as a remainder, like 123 r 4."],
- draw(s){
-  let h=bus(s,{dv:'8',ds:['7','6','4','2'],k0:0,top:[null,{w:2,t:'9'},{q:3},{q:3}],carries:[{i:1,t:'7',k:1},{i:2,t:'4',k:2,d:1}],hl:s=>[-1,0,1,2][s]});
-  return h+pen(['',"8 into 7? Doesn't go. Carry 7.",'76 ÷ 8 = 9 r 4: write 9, carry 4','44 ÷ 8 = ?   …then the remainder'][s],'rose','write',.6);
- }},
-
-{q:`3824 = ${BOX} × 8`,ans:478,special:{30592:"That's 3824 × 8. Something × 8 makes 3824, so divide instead."},
- hint:"Not quite. 38 ÷ 8 = 4 r 6. Then 62 ÷ 8, then the last digit.",
- say:["Something × 8 makes 3824. Do the opposite: <b>divide</b>. So work out 3824 ÷ 8.",
-      "Bus stop method. How many 8s go into 3? None! So carry the 3 over to make 38.",
-      "How many 8s go into 38? 8 × 4 = 32, so 4, with 6 left over. Write 4 on top and carry the 6 to make 62.",
-      "Your turn! How many 8s go into 62? Carry the remainder, then finish with the last digit."],
- draw(s){
-  if(s===0) return pen(`3824 = ${BOX} × 8`)+pen('so ? = 3824 ÷ 8','rose','write',.5);
-  let h=bus(s,{dv:'8',ds:['3','8','2','4'],k0:1,top:[null,{w:2,t:'4'},{q:3},{q:3}],carries:[{i:1,t:'3',k:1},{i:2,t:'6',k:2,d:1}],hl:s=>[-1,0,1,2][s]});
-  return h+pen(['',"8 into 3? Doesn't go. Carry 3.",'38 ÷ 8 = 4 r 6: write 4, carry 6','62 ÷ 8 = ?   …keep going'][s],'rose','write',.6);
- }},
-
-{q:`${BOX} = 382${NB}832 − 44${NB}698`,ans:338134,special:{427530:"That's adding. This one is a take away.",342266:"Careful! You can't swap the digits round in a column. When the top digit is smaller, exchange from the next column."},
- hint:"Not quite. Line up from the right. You'll need to exchange in the ones, the tens and the thousands.",
- say:["The box is on the left, so just work out 382 832 − 44 698. Line the numbers up from the <b>right</b>.",
-      "Ones: 2 − 8? Not enough ones! Exchange 1 ten for 10 ones. The 3 tens become 2, and the ones become 12.",
-      "Your turn! 12 − 8 in the ones. Then keep going left: the tens and the thousands will need exchanging too. Check: your answer + 44 698 should make 382 832."],
- draw(s){
-  const ex=s>=1,a=s===1;
-  let h=colm(7,[
-    CR('','','','','',ex?{t:`<span class="${a?'write':''}" ${a?D(.4):''}>2</span>`}:'',''),
-    R('','3','8','2','8',{t:'3',c:ex?'strike '+(a?'anim':''):''},{t:(ex?`<span class="sup ${a?'hop':''}" style="--d:.9s;--hx:-2.1rem;--hy:0rem">1</span>`:'')+'2',c:a?'on':''}),
-    R('−','','4','4','6','9',hc('8',a)),
-    '-',
-    R('',QB,QB,QB,QB,QB,QB)
-  ],'tight');
-  return h+pen(['line up from the right','2 − 8? Exchange: 3 tens → 2, 2 → 12','12 − 8, then keep going left'][s],s>=1?'rose':'','write',a?1.3:.3);
- }},
-
-{q:`${BOX} ÷ 5 = 482`,ans:2410,special:{96.4:"That's 482 ÷ 5. The box is the number you start with, so multiply.",487:"That's 482 + 5. The box is the number you start with, so multiply.",477:"That's 482 − 5. The box is the number you start with, so multiply."},
- hint:"Not quite. The mystery number is 482 × 5. Trick: 482 × 10, then halve.",
- say:["The box is the number we <b>start</b> with. Divide it by 5 and you get 482. So it's made of 5 lots of 482.",
-      "To find the whole, do the opposite of dividing: <b>multiply</b>. Work out 482 × 5.",
-      "Trick for × 5: × 10, then halve. 482 × 10 = 4820.",
-      "Your turn! What is half of 4820?"],
- draw(s){
-  if(s<2) return pen(`${BOX} ÷ 5 = 482`)+bar(s,0,MQ,[0,1,2,3,4].map(()=>({t:'482',f:1})),0)+(s===1?pen('? = 482 × 5','rose','write',.3):'');
-  return lines(s-2,['482 × 10 = 4820','half of 4820 = ?']);
- }},
-
-{q:`834 × 54 = ${BOX}`,ans:45036,
- hint:"Not quite. Check both rows (834 × 4 and 834 × 50), then add them carefully.",
- say:["Long multiplication! 834 × 54 is 834 × 4, plus 834 × 50. Two rows, then add them.",
-      "Row 1 is 834 × 4. Ones: 4 × 4 = 16. Write the 6 and carry the 1.",
-      "Row 2 is 834 × 50. We're multiplying by 5 <b>tens</b>, so put a <b>0</b> placeholder in the ones first.",
-      "Now multiply by 5. 4 × 5 = 20: write the 0 in the tens and carry the 2.",
-      "Your turn! Finish both rows, adding carries as you go, then add the two rows together."],
- draw(s){
-  const r2h=s>=3?{t:QB.t+`<span class="sub ${s===3?'hop':''}" style="--d:.9s;--hx:2.1rem;--hy:0rem">2</span>`}:QB;
-  let h=colm(6,[
-    CR('','','','',carry(s,1,'1',0.9,'2.1rem','7.2rem',false),''),
-    R('','','',hc('8',false),hc('3',false),hc('4',s===1||s===3)),
-    R('×','','','',hc('5',s===2||s===3),hc('4',s===1)),
-    '-',
-    R(rl('×4'),'',QB,QB,QB,wd(s,1,'6',.2)),
-    R(rl('×50'),QB,QB,r2h,wd(s,3,'0',.2),wd(s,2,'0',.2)),
+    R(rl('×3'),'',QB,QB,QB,wd(s,1,'9',.2)),
+    R(rl('×60'),QB,QB,r2h,wd(s,3,'8',.2),wd(s,2,'0',.2)),
     '-',
     R('',QB,QB,QB,QB,QB)
   ],'tight');
-  return h+pen(['834 × 4, then 834 × 50','4 × 4 = 16: write 6, carry 1','0 placeholder','4 × 5 = 20: write 0, carry 2','finish both rows, then add'][s],s>=1?'rose':'','write',.5);
+  return h+pen(['453 × 3, then 453 × 60','3 × 3 = 9','0 placeholder','3 × 6 = 18: write 8, carry 1','finish both rows, then add'][s],s>=1?'rose':'','write',.5);
+ }},
+
+{q:`2919 − ${BOX} = 321`,ans:2598,special:{3240:"That's 2919 + 321. The box is a part, not the whole, so take away instead.",2602:"Careful! You can't swap the digits round in a column. When the top digit is smaller, exchange from the next column."},
+ hint:"Not quite. Work out 2919 − 321. In the tens, exchange 1 hundred for 10 tens.",
+ say:["Start with 2919, take something away, and 321 is left. To find the missing part, take away: 2919 − 321.",
+      "Ones: 9 − 1 = 8. Tens: 1 − 2? Not enough tens! Exchange 1 hundred for 10 tens. The 9 hundreds become 8, and the tens become 11.",
+      "Your turn! Work out 11 − 2 in the tens, then 8 − 3 in the hundreds, then the thousands. Check: your answer + 321 should make 2919."],
+ draw(s){
+  if(s===0) return pen(`2919 − ${BOX} = 321`)+bar(s,0,'2919',[{t:MQ,f:85},{t:'321 left',f:15}],0)+pen('2919 − 321','rose','write',.4);
+  const a=s===1;
+  let h=colm(5,[
+    CR('','',{t:`<span class="${a?'write':''}" ${a?D(.4):''}>8</span>`},'',''),
+    R('','2',{t:'9',c:'strike '+(a?'anim':'')},{t:`<span class="sup ${a?'hop':''}" style="--d:.9s;--hx:-2.5rem;--hy:0rem">1</span>1`,c:'on'},'9'),
+    R('−','','3',hc('2',true),'1'),
+    '-',
+    R('',QB,QB,QB,wd(s,1,'8',.2))
+  ]);
+  return h+pen(a?'9 − 1 = 8.  1 − 2? Exchange: 9 → 8, 1 → 11':'11 − 2, 8 − 3, then the thousands','rose','write',a?1.3:.3);
+ }},
+
+{q:`${fr(2,3)} × ${fr(2,3)} = ${BOX}`,ans:[4,9],frac:true,
+ hint:"Not quite. Multiply the tops (2 × 2) and multiply the bottoms (3 × 3).",
+ say:[`To multiply fractions: <b>multiply the tops</b>, and <b>multiply the bottoms</b>. ${fr(2,3)} × ${fr(2,3)} means ${fr(2,3)} <b>of</b> ${fr(2,3)}.`,
+      `Draw a square cut into 3 columns. Shade 2 of them blue: that's ${fr(2,3)}.`,
+      `Now cut it into 3 rows too, and shade 2 of the rows pink: that's ${fr(2,3)} again. Where the colours overlap (purple) is the answer.`,
+      "Your turn! The purple pieces are 2 × 2, and all the pieces are 3 × 3. Write it as a fraction. Can it be simplified?"],
+ draw(s){
+  if(s===0) return pen(`${fr(2,3)} × ${fr(2,3)}`)+pen('top × top, bottom × bottom','rose','write',.4);
+  return areaGrid(s,2,3,2,3)+pen(['',`${fr(2,3)}: 2 of 3 columns`,`purple = ${fr(2,3)} of ${fr(2,3)}`,`${fr('2 × 2','3 × 3')} = ${fr('?','?')}`][s],'rose','write',s===2?1:.3);
+ }},
+
+{q:`3344 × 5 = ${BOX}`,ans:16720,
+ hint:"Not quite. Check each column, and remember to add the carries. Or: 3344 × 10, then halve.",
+ say:["Short multiplication. Multiply each digit by 5, starting with the ones.",
+      "Ones: 4 × 5 = 20. Write the 0 and carry the 2 into the tens.",
+      "Tens: 4 × 5 = 20. But don't forget the 2 you carried!",
+      "Your turn! Finish the tens, then the hundreds (3 × 5) and the thousands (3 × 5), adding any carries. (Check: 3344 × 10, halved, should give the same answer.)"],
+ draw(s){
+  let h=colm(6,[
+    CR('','','','',carry(s,1,'2',0.9,'2.1rem','7.2rem',s===2),''),
+    R('','','3','3',hc('4',s===2),hc('4',s===1)),
+    R('×','','','','',hc('5',true)),
+    '-',
+    R('',QB,QB,QB,QB,wd(s,1,'0',.2))
+  ],'tight');
+  return h+pen(['','4 × 5 = 20: write 0, carry 2','4 × 5 + the carried 2','keep going left, adding carries'][s],'rose',s<3?'write':'',.5);
+ }},
+
+{q:`16 = 4 × ${BOX}<sup>2</sup>`,ans:2,special:{4:"Careful! The box is squared. 4 × 4² = 4 × 16 = 64, too big.",16:"The box is squared, so it gets multiplied by itself first."},
+ hint:"Not quite. 16 = 4 × something, so the something is 4. Which number squared makes 4?",
+ say:["The little ² is on the box: the mystery number is <b>squared</b> first, then multiplied by 4.",
+      "16 = 4 × something. 4 × 4 = 16, so the squared part must be 4.",
+      "Your turn! Which number, times itself, makes 4?"],
+ draw(s){return lines(s,[`16 = 4 × ${BOX}²`,`4 × 4 = 16, so ${BOX}² = 4`,'? × ? = 4']);}},
+
+{q:`${BOX} ÷ 322 = 7`,ans:2254,special:{46:"That's 322 ÷ 7. The box is the number you start with, so multiply.",329:"That's 322 + 7. The box is the number you start with, so multiply.",315:"That's 322 − 7. The box is the number you start with, so multiply."},
+ hint:"Not quite. The mystery number is 322 × 7. In the tens: 2 × 7, then add the 1 you carried.",
+ say:["The box is the number we <b>start</b> with. Divide it by 322 and you get 7. So it's made of 7 lots of 322.",
+      "To find the whole, do the opposite of dividing: <b>multiply</b>. Work out 322 × 7.",
+      "Short multiplication. Ones: 2 × 7 = 14. Write the 4 and carry the 1.",
+      "Your turn! Tens: 2 × 7, then add the 1 you carried. Then the hundreds: 3 × 7, adding any carry. What's the answer?"],
+ draw(s){
+  if(s<2) return pen(`${BOX} ÷ 322 = 7`)+bar(s,0,MQ,[0,1,2,3,4,5,6].map(()=>({t:'322',f:1})),0)+(s===1?pen('? = 322 × 7','rose','write',.3):'');
+  let h=colm(5,[CR('','','',carry(s,2,'1',0.9,'2.5rem','8.1rem',s===3),''),R('','',hc('3',false),hc('2',s===3),hc('2',s===2)),R('×','','','',hc('7',true)),'-',R('',QB,QB,QB,wd(s,2,'4',.2))]);
+  return h+pen(s===2?'2 × 7 = 14: write 4, carry 1':'2 × 7 + 1 = ?   then 3 × 7','rose','write',.5);
+ }},
+
+{q:`3782 + 34 + 24${NB}028 = ${BOX}`,ans:27844,
+ hint:"Not quite. Line the numbers up from the right, and remember the carries.",
+ say:["Adding three numbers in columns. Line them up from the <b>right</b>: ones under ones, tens under tens.",
+      "Ones: 2 + 4 + 8 = 14. Write the 4 and carry the 1 into the tens.",
+      "Tens: 8 + 3 + 2, plus the 1 you carried.",
+      "Your turn! Finish the tens, then keep going left: hundreds, thousands and ten thousands. What's the total?"],
+ draw(s){
+  let h=colm(6,[
+    CR('','','','',carry(s,1,'1',0.9,'2.1rem','9.5rem',s===2),''),
+    R('','','3','7',hc('8',s===2),hc('2',s===1)),
+    R('+','','','',hc('3',s===2),hc('4',s===1)),
+    R('+','2','4','0',hc('2',s===2),hc('8',s===1)),
+    '-',
+    R('',QB,QB,QB,QB,wd(s,1,'4',.2))
+  ],'tight');
+  return h+pen(['line up from the right','2 + 4 + 8 = 14: write 4, carry 1','8 + 3 + 2 + 1 = ?','keep going left'][s],s>=1?'rose':'',s<3?'write':'',.5);
+ }},
+
+{q:`503 × 55 = ${BOX}`,ans:27665,
+ hint:"Not quite. Check both rows (503 × 5 and 503 × 50), then add them carefully.",
+ say:["Long multiplication! 503 × 55 is 503 × 5, plus 503 × 50. Two rows, then add them.",
+      "Row 1 is 503 × 5. Ones: 3 × 5 = 15. Write the 5 and carry the 1.",
+      "Row 2 is 503 × 50. We're multiplying by 5 <b>tens</b>, so put a <b>0</b> placeholder in the ones first.",
+      "Now multiply by 5. 3 × 5 = 15: write the 5 in the tens and carry the 1.",
+      "Your turn! Finish both rows. Watch the 0 in 503: 0 × 5 = 0, but you still add the carry. Then add the two rows together."],
+ draw(s){
+  const r2h=s>=3?{t:QB.t+`<span class="sub ${s===3?'hop':''}" style="--d:.9s;--hx:2.1rem;--hy:0rem">1</span>`}:QB;
+  let h=colm(6,[
+    CR('','','','',carry(s,1,'1',0.9,'2.1rem','7.2rem',false),''),
+    R('','','',hc('5',false),hc('0',false),hc('3',s===1||s===3)),
+    R('×','','','',hc('5',s===2||s===3),hc('5',s===1)),
+    '-',
+    R(rl('×5'),'',QB,QB,QB,wd(s,1,'5',.2)),
+    R(rl('×50'),QB,QB,r2h,wd(s,3,'5',.2),wd(s,2,'0',.2)),
+    '-',
+    R('',QB,QB,QB,QB,QB)
+  ],'tight');
+  return h+pen(['503 × 5, then 503 × 50','3 × 5 = 15: write 5, carry 1','0 placeholder','3 × 5 = 15: write 5, carry 1','finish both rows, then add'][s],s>=1?'rose':'','write',.5);
  }}
 ];
-
-/* ---------- part 2: multiplying challenge (questions 29–44) ---------- */
-// say: the steps (last one is "Your turn!"); pens: one line per step
-const xQ=(q,ans,say,pens,special,hint)=>({q,ans,say,special:special||{},hint,draw(s){return lines(s,pens);}});
-[
- xQ(`Someone pays £280 a month for their car. How much will they pay in six months? £${BOX}`,1680,
-   ["Six months at £280 each means <b>6 lots of 280</b>: 280 × 6.","280 is 28 tens. So work out 28 × 6, and the answer is that many tens.","28 × 6: split 28 into 20 and 8. 20 × 6 = 120 and 8 × 6 = 48.","Your turn! Add 120 + 48. That's how many tens, so make it 10 times bigger."],
-   ['6 lots of £280 = 280 × 6','280 = 28 tens','20 × 6 = 120,  8 × 6 = 48','(120 + 48) tens = ?'],{168:"That's 28 × 6. 280 is 28 tens, so make it 10 times bigger.",286:"That's 280 + 6. Six months means 6 lots of £280."},"Not quite. 28 × 6 = 120 + 48. Then make it 10 times bigger."),
- xQ(`What is 50 multiplied by eight? ${BOX}`,400,
-   ["50 multiplied by 8 means 50 × 8.","50 is 5 tens. So 50 × 8 is 5 × 8 tens.","Your turn! What is 5 × 8? That's how many tens. How much is that?"],
-   ['50 × 8','50 = 5 tens','5 × 8 = ? tens'],{58:"That's 50 + 8. Multiplied means ×.",40:"That's 5 × 8. 50 is 5 tens, so make it 10 times bigger."},"Not quite. 5 × 8 = 40, so 50 × 8 is 40 tens."),
- xQ(`Nine children go to the cinema. The tickets are £8.00 each. How much will the nine tickets cost? £${BOX}`,72,
-   ["9 tickets at £8 each means <b>9 lots of 8</b>: 9 × 8.","Trick for × 9: work out × 10, then take one lot away. 10 × 8 = 80.","Your turn! Take away one 8: what is 80 − 8?"],
-   ['9 lots of £8 = 9 × 8','10 × 8 = 80','80 − 8 = ?'],{17:"That's 9 + 8. Nine tickets at £8 each is 9 × 8.",80:"That's 10 tickets. Take one £8 away."},"Not quite. 10 × 8 = 80. Take away one 8."),
- xQ(`29 × 5 = ${BOX}`,145,
-   ["Trick for × 5: × 5 is half of × 10.","29 × 10 = 290.","Your turn! What is half of 290? (Half of 200, plus half of 90.)"],
-   ['× 5 = × 10, then halve','29 × 10 = 290','half of 290 = ?'],{34:"That's 29 + 5. The × sign means lots of."},"Not quite. 29 × 10 = 290. Now halve it."),
- xQ(`67 × 6 = ${BOX}`,402,
-   ["Split 67 into 60 and 7, and multiply each part by 6.","60 × 6 = 360 (6 × 6 = 36, so 36 tens). And 7 × 6 = 42.","Your turn! Add them: 360 + 42."],
-   ['67 = 60 + 7','60 × 6 = 360,  7 × 6 = 42','360 + 42 = ?'],{73:"That's 67 + 6. The × sign means lots of.",382:"So close! Check the tens: 360 + 42."},"Not quite. 60 × 6 = 360 and 7 × 6 = 42. Add them."),
- xQ(`140 × 7 = ${BOX}`,980,
-   ["140 is <b>14 tens</b>. So work out 14 × 7, and the answer is that many tens.","14 × 7: split 14 into 10 and 4. 10 × 7 = 70 and 4 × 7 = 28.","Your turn! Add 70 + 28. That's how many tens, so make it 10 times bigger."],
-   ['140 = 14 tens','10 × 7 = 70,  4 × 7 = 28','(70 + 28) tens = ?'],{98:"That's 14 × 7. 140 is 14 tens, so make it 10 times bigger.",147:"That's 140 + 7. The × sign means lots of."},"Not quite. 14 × 7 = 98, so 140 × 7 is 98 tens."),
- xQ(`A class of 30 children each bring in four cans of soup for the Harvest Festival. How many cans are brought in altogether? ${BOX}`,120,
-   ["30 children with 4 cans each means <b>30 lots of 4</b>: 30 × 4.","30 is 3 tens. So 30 × 4 is 3 × 4 tens.","Your turn! What is 3 × 4? That's how many tens. How many cans is that?"],
-   ['30 lots of 4 = 30 × 4','30 = 3 tens','3 × 4 = ? tens'],{34:"That's 30 + 4. Each child brings 4, so it's 30 lots of 4.",12:"That's 3 × 4. 30 is 3 tens, so make it 10 times bigger."},"Not quite. 3 × 4 = 12, so 30 × 4 is 12 tens."),
- xQ(`150 × 8 = ${BOX}`,1200,
-   ["150 is <b>15 tens</b>. So work out 15 × 8, and the answer is that many tens.","15 × 8: split 15 into 10 and 5. 10 × 8 = 80 and 5 × 8 = 40.","Your turn! Add 80 + 40. That's how many tens, so make it 10 times bigger."],
-   ['150 = 15 tens','10 × 8 = 80,  5 × 8 = 40','(80 + 40) tens = ?'],{120:"That's 15 × 8. 150 is 15 tens, so make it 10 times bigger.",158:"That's 150 + 8. The × sign means lots of."},"Not quite. 15 × 8 = 120, so 150 × 8 is 120 tens."),
- {q:`270 × 10 = ${BOX}`,ans:2700,special:{27:"That's ÷ 10. Multiplying makes the number bigger.",27000:"Too far! × 10 moves the digits just one place left."},
-  hint:"Not quite. Move each digit of 270 one place to the left, and put a 0 in the ones.",
-  say:["× 10 makes a number 10 times bigger: every digit moves <b>one place to the left</b>. Let's watch it with 340 first.",
-       "Here's 340 in a place value grid.",
-       "× 10: every digit slides one place to the left.",
-       "The ones are empty now, so fill them with a 0. 340 × 10 = 3400.",
-       "Your turn! Do the same with 270 × 10."],
-  draw(s){
-   let h=s===0?pen('× 10: every digit moves 1 place left','','write',.2):'';
-   if(s>=1) h+=pvGrid(s,{cols:['Th','H','T','O'],from:{1:'3',2:'4',3:'0'},shift:-1,k0:1,kShift:2,zeros:[{i:3,k:3}]});
-   if(s===3) h+=pen('340 × 10 = 3400','rose','write',.6);
-   if(s>=4) h+=pen('Your turn: 270 × 10 = ?','rose','fade');
-   return h;
-  }},
- xQ(`490 × 9 = ${BOX}`,4410,
-   ["490 is <b>49 tens</b>. So work out 49 × 9, and the answer is that many tens.","Trick for × 9: × 10, then take one lot away. 49 × 10 = 490, so 49 × 9 = 490 − 49.","Your turn! Work out 490 − 49. That's how many tens, so make it 10 times bigger."],
-   ['490 = 49 tens','49 × 9 = 490 − 49','(490 − 49) tens = ?'],{441:"That's 49 × 9. 490 is 49 tens, so make it 10 times bigger.",499:"That's 490 + 9. The × sign means lots of."},"Not quite. 49 × 9 = 441, so 490 × 9 is 441 tens."),
- xQ(`Someone has to wait exactly eight weeks until the summer holidays begin. How many days is that? ${BOX}`,56,
-   ["There are <b>7 days</b> in a week. So 8 weeks is 8 lots of 7: 8 × 7.","Trick: 8 is double 4. 4 × 7 = 28.","Your turn! 8 × 7 is double 4 × 7. What is double 28?"],
-   ['8 weeks = 8 × 7 days','4 × 7 = 28','double 28 = ?'],{15:"That's 8 + 7. There are 7 days in each of the 8 weeks.",40:"Careful: a week has 7 days, not 5."},"Not quite. A week has 7 days. 8 × 7 is double 28."),
- xQ(`Someone sends 20 texts a day for 10 days. Each text costs 10p. How much do the texts cost, in pounds? £${BOX}`,20,
-   ["First, how many texts? 20 texts a day for 10 days is 20 × 10 = 200 texts.","Each text costs 10p, so 200 texts cost 200 × 10p.","Your turn! Work out 200 × 10. That's the cost in <b>pence</b>. Then change it to pounds: 100p = £1."],
-   ['20 × 10 = 200 texts','200 × 10p = ?p','?p ÷ 100 = £?'],{2000:"That's right in pence! Now change it to pounds: 100p = £1.",200:"That's how many texts. Each one costs 10p."},"Not quite. 200 texts × 10p = 2000p. How many pounds is that?"),
- xQ(`9 × 6 = ${BOX}`,54,
-   ["Trick for × 9: work out × 10, then take one lot away.","10 × 6 = 60.","Your turn! Take away one 6: what is 60 − 6?"],
-   ['× 9 = × 10, take one lot away','10 × 6 = 60','60 − 6 = ?'],{15:"That's 9 + 6. The × sign means lots of."},"Not quite. 10 × 6 = 60. Take away one 6."),
- xQ(`19 × 20 = ${BOX}`,380,
-   ["Trick for × 20: × 2, then × 10.","Your turn! Double 19 (that's 19 × 2). Then make it 10 times bigger."],
-   ['× 20 = × 2, then × 10','double 19 = ?   then × 10'],{39:"That's 19 + 20. The × sign means lots of.",38:"That's 19 × 2. Now make it 10 times bigger."},"Not quite. Double 19 is 38. Then × 10."),
- xQ(`49 × 50 = ${BOX}`,2450,
-   ["Trick for × 50: × 100, then halve (because 50 is half of 100).","49 × 100 = 4900.","Your turn! What is half of 4900?"],
-   ['× 50 = × 100, then halve','49 × 100 = 4900','half of 4900 = ?'],{99:"That's 49 + 50. The × sign means lots of.",4900:"That's × 100. × 50 is half of that."},"Not quite. 49 × 100 = 4900. Now halve it."),
- xQ(`Multiply nine by eight and then double the answer. ${BOX}`,144,
-   ["Two steps: first 9 × 8, then double it.","Trick for 9 × 8: 10 × 8 = 80, then take one 8 away.","Your turn! Work out 80 − 8, then double it."],
-   ['9 × 8, then double','10 × 8 = 80, take away 8','(80 − 8) doubled = ?'],{72:"That's 9 × 8. Now double it.",34:"That's 9 + 8 doubled. Multiply first: 9 × 8."},"Not quite. 9 × 8 = 72. Now double 72.")
-].forEach(x=>Q.push(x));
 
 return Q;
 })();
@@ -1677,16 +1608,16 @@ const SPELL4={focus:'ation',words:[
   {w:'sensation',m:'a feeling in your body, or something that causes great excitement.',s:'I felt a tingling ______ in my fingers in the snow.'}
 ]};
 const SPELL6={focus:'',words:[
-  {w:'prejudice',m:'an unfair opinion about someone, made before you know them.',s:'We should treat everyone fairly, without ______.'},
-  {w:'nuisance',m:'someone or something that is annoying.',s:'The buzzing fly was a real ______.'},
-  {w:'hindrance',m:'something that gets in the way and makes things harder.',s:'The heavy rucksack was a ______ on the long walk.'},
-  {w:'sacrifice',m:'giving up something you value to help someone or something else.',s:'She made a ______ by giving her pocket money to charity.'},
-  {w:'cemetery',m:'a place where people are buried.',s:'Old gravestones stood in rows in the ______.'},
-  {w:'certificate',m:'an official piece of paper that shows you have done something.',s:'I got a ______ for swimming 25 metres.'},
-  {w:'celebrate',m:'to do something special because of a happy event.',s:'We will ______ the end of term with a party.'},
-  {w:'necessary',m:'needed; something you must have.',s:'Water is ______ for plants to grow.'},
-  {w:'deceased',m:'a formal word for dead.',s:'The museum was named after its ______ founder.'},
-  {w:'December',m:'the twelfth month of the year.',s:'Christmas Day is in ______.'}
+  {w:'apparent',m:'clear or easy to see.',s:'It was ______ from her smile that she was happy.'},
+  {w:'committee',m:'a group of people chosen to make decisions together.',s:'The school council ______ meets every Friday.'},
+  {w:'curiosity',m:'wanting to know or learn about something.',s:'The kitten\'s ______ led it into the cupboard.'},
+  {w:'guarantee',m:'a promise that something will happen or will work.',s:'The new bike comes with a two-year ______.'},
+  {w:'lightning',m:'the flash of light in the sky during a storm.',s:'A flash of ______ lit up the whole sky.'},
+  {w:'parliament',m:'the group of people chosen to make a country\'s laws.',s:'New laws for the UK are made in ______.'},
+  {w:'recommend',m:'to suggest something because you think it is good.',s:'I ______ this book: it\'s brilliant!'},
+  {w:'soldier',m:'a person who serves in an army.',s:'The ______ stood guard outside the palace.'},
+  {w:'vegetable',m:'a plant, or part of a plant, that we eat, like a carrot or a pea.',s:'Broccoli is my favourite ______.'},
+  {w:'especially',m:'more than usual; particularly.',s:'I love fruit, ______ strawberries.'}
 ]};
 const TOPICS4=[
   ['Adding and taking away in your head',[1,2,3,5]],
@@ -1696,27 +1627,26 @@ const TOPICS4=[
   ['Missing numbers',[4,7,14,16,17]],
   ['Multiplying three numbers',[11]],
   ['Short multiplication',[18,20]],
-  ['Short division (bus stop)',[7,15]]
+  ['Dividing',[7,15]]
 ];
 const TOPICS6=[
-  ['Brackets first',[1,4,14]],
-  ['Squares and cubes',[3,5,12]],
-  ['× and ÷ by 10, 100 and 1000',[10,13,16,37]],
-  ['Decimals',[2,6,13,16,19]],
-  ['Fractions and percentages',[7,9,11,15,17,20]],
-  ['Missing numbers',[2,5,8,10,18,19,21,25,27]],
-  ['Column adding and taking away',[6,19,21,26]],
-  ['Short multiplication and division',[23,24,25,27]],
-  ['Long multiplication',[22,28]],
-  ['Multiplying challenge',[29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]]
+  ['Brackets first',[3,19]],
+  ['Squares and cubes',[4,11,15,25]],
+  ['× and ÷ by 10, 100 and 1000',[6,13]],
+  ['Decimals',[3,6,9,13]],
+  ['Fractions and percentages',[2,5,8,12,14,16,17,23]],
+  ['Missing numbers',[1,7,10,15,18,19,22,25,26]],
+  ['Column adding and taking away',[9,22,27]],
+  ['Short multiplication and division',[20,24,26]],
+  ['Long multiplication',[21,28]]
 ];
 
 /* ---------- app ---------- */
 const YEARS={
-  y4:{label:'Year 4',app:'y4',wk:'autumn-test-10',frac:'stack',speech:true,Q:Q4,SPELL:SPELL4,TOPICS:TOPICS4,
+  y4:{label:'Year 4',app:'y4',wk:'autumn-test-11',frac:'stack',speech:true,Q:Q4,SPELL:SPELL4,TOPICS:TOPICS4,
       spTitle:'Stage 4 · List 8',spRule:'More words with the suffix <b>‘ation’</b>, which turns a doing word into a thing, like prepare → prepar<mark class="fx">ation</mark>. Often the <b>e</b> at the end of the doing word is dropped first.'},
-  y6:{label:'Year 6',app:'y6',wk:'autumn-test-10',frac:'text',speech:false,Q:Q6,SPELL:SPELL6,TOPICS:TOPICS6,
-      spTitle:'Stage 6 · List 9',spRule:'Words with a soft <b>c</b>, which sounds like /s/ when it comes before <b>e</b>, <b>i</b> or <b>y</b>, like <b>ce</b>lebrate, ne<b>ce</b>ssary and sacrifi<b>ce</b>.'}
+  y6:{label:'Year 6',app:'y6',wk:'autumn-test-11',frac:'text',speech:false,Q:Q6,SPELL:SPELL6,TOPICS:TOPICS6,
+      spTitle:'Stage 6 · List 10',spRule:'Challenge words. Watch out for the tricky bits, like the double letters in co<b>mm</b>i<b>tt</b>ee, the silent <b>u</b> in g<b>u</b>arantee, the <b>di</b> in sol<b>di</b>er and the <b>ia</b> in parl<b>ia</b>ment.'}
 };
 let YEAR=null,APP='y6',FRAC='text',SPEECH=false,Q=Q6,SPELL=SPELL6,TOPICS=TOPICS6;
 /* carry over progress saved by the two separate helpers (same website, older storage names) */
@@ -2262,25 +2192,25 @@ const TESTS=[{
     return `<div class="bigfrac pop"><span class="alg">y</span><span class="fl"></span><span>3</span></div><div class="tlabel write" style="--d:.5s">= ? Find the matching card</div>`;
   }
 },{
-  id:'ninths-simplest',
-  q:`Find the total of the fractions. Give your answer in its simplest form.<div class="method">5/9 + 1/9 = ?<br>5/9 + 3/9 = ?<br>5/9 + 7/9 = ?</div>Which list of answers is right? Do they all need simplifying?`,
+  id:'spot-mistake-27',
+  q:`Spot the mistake<div class="method">27/5 = 5 1/5<br>27/3 = 8<br>27/4 = 5 7/4<br>27/10 = 20 7/10</div>Every one has a mistake. Which list has the correct answers?`,
   wide:true,
-  opts:['6/9,  8/9,  12/9','2/3,  8/9,  1 1/3','6/18,  8/18,  12/18','2/3,  4/9,  1 1/3','2/3,  8/9,  1 3/9'],
+  opts:['5 1/5,  8,  5 7/4,  20 7/10','5 2/5,  9,  6 3/4,  2 7/10','5 2/5,  9,  5 7/4,  2 7/10','5 2/5,  8,  6 3/4,  2 7/10','5 1/5,  9,  6 3/4,  2 7/10'],
   ans:1,
-  right:'Yes! 6/9 simplifies to 2/3 (divide top and bottom by 3). 8/9 is already in its simplest form, because 8 and 9 share no factor except 1. 12/9 is 1 3/9, which simplifies to 1 1/3. On your sheet, explain why 8/9 doesn\'t need simplifying.',
-  why:['Those totals are right, but they aren\'t in their simplest form. Can the tops and bottoms be divided by the same number?',null,'Careful! When the bottoms are the same, don\'t add them. Only the tops get added.','Close, but 8/9 can\'t be simplified: 8 and 9 don\'t share a factor. Halving the 8 without halving the 9 changes the fraction.','Nearly! The whole number part is right, but 3/9 simplifies too.'],
-  say:['Let\'s practise with eighths first: 3/8 + 1/8, 3/8 + 2/8 and 3/8 + 7/8. The bottoms are the same, so just add the tops.',
-       '3/8 + 1/8 = 4/8. 4 and 8 can both be divided by 4, so 4/8 simplifies to 1/2.',
-       '3/8 + 2/8 = 5/8. 5 and 8 share no factor except 1, so 5/8 is already in its simplest form.',
-       '3/8 + 7/8 = 10/8. That\'s more than 1: 8/8 make 1 whole, with 2/8 left over. So 1 2/8, and 2/8 simplifies to 1/4: 1 1/4.',
-       'Your turn! Add the tops of the ninths. For each answer, ask: can the top and bottom both be divided by the same number? Then find the matching card.'],
+  right:'Yes! 27/5 = 5 2/5 (5 fives make 25, 2 left over). 27/3 = 9 (9 threes make 27 exactly). 27/4 = 6 3/4 (7/4 is more than a whole, so take another whole out). 27/10 = 2 7/10 (2 tens, not 20). On your sheet, explain each mistake.',
+  why:['Those are the answers on the sheet, and every one has a mistake. Check each by multiplying back.',null,'Nearly! But 5 7/4 isn\'t finished: 7/4 is more than a whole. Take another whole out of it.','Nearly! But 27 ÷ 3 isn\'t 8: 8 × 3 is only 24.','Nearly! But 27/5 isn\'t 5 1/5: 5 × 5 = 25, so there are 2 fifths left over, not 1.'],
+  say:['To turn a top-heavy fraction into a mixed number: how many times does the bottom fit into the top? What\'s left over stays as a fraction. Let\'s try 17/5.',
+       'How many 5s fit into 17? 3 × 5 = 15, so 3 wholes.',
+       '17 − 15 = 2 left over. So 17/5 = 3 2/5. Check: 3 × 5 + 2 = 17. ✓',
+       'Watch out for these mistakes: the wrong number left over; a fraction part that\'s still more than a whole (like 7/4); and tens mixed up with ones.',
+       'Your turn! Do 27/5, 27/3, 27/4 and 27/10 the same way, and check each by multiplying back. Then find the matching card.'],
   draw(s){
     const row=(t,c,d)=>`<div class="tlabel ${c} write" style="--d:${d}s">${t}</div>`;
-    if(s===0) return row('3/8 + 1/8,   3/8 + 2/8,   3/8 + 7/8','',.2);
-    let h=row('4/8 = 1/2  (÷ 4)',s===1?'rose':'',s===1?.2:0);
-    if(s>=2) h+=row('5/8: already simplest',s===2?'rose':'',s===2?.2:0);
-    if(s>=3) h+=row('10/8 = 1 2/8 = 1 1/4',s===3?'rose':'',s===3?.2:0);
-    if(s===4) h=row('5/9 + 1/9,  5/9 + 3/9,  5/9 + 7/9','',.2)+row('add the tops, then simplify','rose',.6);
+    if(s===0) return row('17/5 = ?','',.2);
+    let h=row('17/5: how many 5s in 17?',s===1?'rose':'',s===1?.2:0)+(s>=1?row('3 × 5 = 15, so 3 wholes',s===1?'rose':'',s===1?.6:0):'');
+    if(s>=2) h+=row('17 − 15 = 2 left: 3 2/5',s===2?'rose':'',s===2?.2:0);
+    if(s===3) h=row('wrong remainder?','rose',.2)+row('fraction part more than 1?','rose',.6)+row('tens and ones mixed up?','rose',1);
+    if(s===4) h=row('27/5,  27/3,  27/4,  27/10','',.2)+row('check: whole × bottom + top = 27','rose',.6);
     return h;
   }
 }];

@@ -37,6 +37,7 @@ Other files in this repo (`app.js`, `style.css`, `visuals.js`, `homework/`, `too
   - `ans`: a number, or `[top, bottom]` for fractions, which also need `frac:true`. A negative fraction is written `[-9, 6]` and typed with a minus sign, like `-3/2`. For fractions, `special` keys look like `'3/2'` (simplified).
   - `hint`: shown after the help unlocks.
   - `special`: optional messages for common wrong answers, for example `{243: "…"}`.
+  - `pick`: optional, for questions where the answer is a sign. With `pick:['<','=','>']` and `ans:'>'`, the answer box becomes three buttons to tap.
   - `rem`: optional, for divisions that don't come out exactly. With `rem:[565,2]` and `ans:565.25`, both `565 r 2` and `565.25` are accepted.
   - `say`: an array of step texts. The last step is the "Your turn!" step.
   - `draw(s)`: returns the HTML for step `s`, built with that module's helpers (`life`, `pen`, `colm`, `bar` and others).
